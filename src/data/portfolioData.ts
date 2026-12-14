@@ -1,242 +1,475 @@
-import { AppProject, MacroTopic, SocialLink } from '../types';
+import {
+  AppProject,
+  ArticleshipHighlight,
+  BookPick,
+  CaMilestone,
+  HobbyItem,
+  NgoRole,
+  QuickQuestion,
+  SkillItem,
+  SocialLink,
+} from '../types';
 
-export const FINANCIAL_EXPERTISE = [
+export const PROFILE = {
+  name: 'Krish Patel',
+  roleLine: 'CA Finalist (Group 1 Cleared) · Builder · Starting SK / Sanskriti NGO',
+  location: 'India',
+  email: 'getlifelog@proton.me',
+  greeting: "Hey, I'm Krish.",
+  headlineLead: 'CA Finalist by day,',
+  headlineHighlight: 'curious builder',
+  headlineEnd: '& people-person always.',
+  typingLines: [
+    'manifesting becoming a CA this result day...',
+    'training for my 2027 Half Marathon...',
+    'building tiny offline apps at midnight...',
+    'gathering a real core team for SK NGO...',
+  ],
+  heroIntro:
+    "Welcome to my corner of the internet. If you want the clean, straight-to-the-point CV, hit Resume up top. Otherwise, stick around — I'll walk you through my CA journey, my 2027 Half Marathon prep, the offline apps I end up coding, and the SK (Sanskriti) NGO team I'm slowly putting together.",
+  portraitUrl: './assets/krish-portrait.jpg',
+  avatarUrl: './assets/krish-avatar.jpg',
+  buyMeCoffeeUrl: 'https://buymeacoffee.com/Krrish1411',
+  githubUrl: 'https://github.com/krrish1411',
+};
+
+export const HERO_STICKY_NOTES = [
   {
-    title: 'Income Tax & Direct Taxation',
-    category: 'Taxation',
-    description: 'Corporate and individual tax planning, capital gains optimization, TDS/TCS advisory, and regulatory compliance under the Income Tax Act.'
+    id: 'ca',
+    label: 'Big Milestone',
+    title: 'Manifesting CA Title',
+    sub: 'Group 1 cleared — manifesting adding "CA" before my name this result day.',
+    tone: 'yellow' as const,
   },
   {
-    title: 'GST & Indirect Tax Compliance',
-    category: 'GST & Indirect Tax',
-    description: 'Input Tax Credit (ITC) reconciliation, GST returns (GSTR-1, 3B, 9/9C audit), tax dispute advisory, and supply chain tax optimization.'
+    id: 'code',
+    label: 'Side Habit',
+    title: '3 Live Offline Apps',
+    sub: 'Built to solve everyday annoyances — free & open-source.',
+    tone: 'mint' as const,
   },
   {
-    title: 'Accounts & Statutory Financial Reporting',
-    category: 'Accounting',
-    description: 'Double-entry accounting architecture, Ind AS / Accounting Standards compliance, financial statement analysis, and balance sheet auditing.'
+    id: 'ngo',
+    label: 'Heart Project',
+    title: 'SK (Sanskriti) NGO',
+    sub: 'Day one. Gathering dependable people to help locally.',
+    tone: 'rose' as const,
   },
   {
-    title: 'Managing Finances & Wealth Planning',
-    category: 'Wealth Management',
-    description: 'Strategic cash flow management, debt minimization, capital preservation, emergency liquidity structuring, and net-worth compounding.'
+    id: 'run',
+    label: '2027 Goal',
+    title: 'Half Marathon Prep',
+    sub: 'Early morning runs, building mileage & discipline step by step.',
+    tone: 'sky' as const,
+  },
+];
+
+export const ABOUT_STORY = {
+  heading: "Okay, so who is Krish when he's not staring at balance sheets?",
+  paragraphs: [
+    "Honestly, I'm someone who gets genuinely excited by two worlds that rarely sit at the same table: clean accounting and clean code. Doing Chartered Accountancy taught me how businesses actually breathe — where the money moves, how taxes work, and why honest numbers matter.",
+    "The coding side started completely by accident. I got tired of bloated apps asking for logins, monthly subscriptions, or my bank passwords just to track daily habits or personal expenses. So I built my own — fast, offline tools that just work. That's how LifeLog, KhataGHAR, and AegisVault happened.",
+    "Outside finance and code, I'm training steadily for a Half Marathon in 2027 and starting SK (Sanskriti) NGO the honest way — no big speeches or flashy claims, just gathering grounded friends who want to show up consistently for people around us.",
+  ],
+  quickFacts: [
+    { label: 'Manifesting right now', value: 'Becoming a Chartered Accountant this result day' },
+    { label: '2027 personal challenge', value: 'Training steadily for a 21.1 km Half Marathon' },
+    { label: 'How I build software', value: 'Offline-first, zero bloat, built for daily use' },
+    { label: 'Always up for', value: 'Finance chats, app ideas, running tips & SK NGO teammates' },
+  ],
+};
+
+export const CONVERSATION_QA: QuickQuestion[] = [
+  {
+    id: 'ca-code',
+    prompt: 'Wait — a CA student who actually codes?',
+    tag: 'The combo',
+    tone: 'sky',
+    answer:
+      "Haha, yes! Most people think CA means living inside Excel forever (and honestly, I do love a good spreadsheet). Coding happened because whenever I ran into a daily annoyance — like tracking study hours or double-entry personal expenses — building a small web app felt way better than paying for 4 subscriptions.",
   },
   {
-    title: 'Mutual Funds & Systematic SIP Wealth',
-    category: 'Mutual Funds',
-    description: 'Goal-based mutual fund portfolio construction, large-cap vs mid/small-cap allocation, debt fund yield optimization, and long-term SIP discipline.'
+    id: 'ca-prep',
+    prompt: 'How is the CA Final journey going?',
+    tag: 'Result day',
+    tone: 'yellow',
+    answer:
+      "Group 1 is already cleared, and right now I'm manifesting becoming a full Chartered Accountant this result day! Articleship gave me real hands-on practice with ITRs, GST reconciliations, and statutory audits — now just keeping fingers crossed and staying grounded.",
   },
   {
-    title: 'Indian Stock Markets & Equity Research',
-    category: 'Stock Markets',
-    description: 'Fundamental valuation of Indian enterprises, dissecting quarterly corporate earnings, return on capital (ROCE/ROE), and economic moats.'
+    id: 'marathon',
+    prompt: 'Tell me about the 2027 Half Marathon goal!',
+    tag: 'Running',
+    tone: 'mint',
+    answer:
+      "After sitting at a study desk for years, I wanted a real physical challenge that rewards consistency over shortcuts. I'm building my running base steadily toward a 2027 Half Marathon (21.1 km) — early mornings, gradual mileage, and learning to enjoy the quiet grind.",
   },
   {
-    title: 'Global Forex Markets & Macro Currency Risk',
-    category: 'Forex & Macro',
-    description: 'Dissecting cross-currency pairs, RBI foreign exchange interventions, US Dollar Index (DXY), yield curve differentials, and asymmetric risk management.'
-  }
+    id: 'sk-ngo',
+    prompt: "What's the honest stage of SK (Sanskriti) NGO?",
+    tag: 'Community',
+    tone: 'rose',
+    answer:
+      "We're genuinely at Day One — and I'd rather be 100% honest about that than fake big impact numbers. Right now I'm meeting grounded people who care about helping students and local families, so we can start small, keep every rupee cleanly accounted for, and stick with it.",
+  },
+];
+
+export const CA_MILESTONES: CaMilestone[] = [
+  {
+    id: 'ca-final',
+    stage: 'CA Final',
+    period: 'Current Milestone',
+    status: 'Group 1 Cleared · Manifesting CA This Result Day',
+    institution: 'Institute of Chartered Accountants of India (ICAI)',
+    humanNote: 'Group 1 cleared — manifesting becoming a Chartered Accountant this result day.',
+    summary:
+      'Cleared Group 1 covering Financial Reporting, Advanced Financial Management, and Advanced Auditing, with Group 2 covering Direct Tax, Indirect Tax (GST), and Integrated Business Solutions.',
+    details: [
+      'Built strong command over Ind AS financial reporting, audit standards, and corporate finance.',
+      'Applied Direct Tax case laws, GST compliance rules, and multi-disciplinary business analysis.',
+    ],
+  },
+  {
+    id: 'articleship',
+    stage: 'CA Articleship Training',
+    period: '3 Years Practical',
+    status: 'Real-World Practice Exposure',
+    institution: 'Chartered Accountancy Firm · India',
+    humanNote: 'Where textbook sections turned into real client files, deadlines & chai breaks.',
+    summary:
+      'Hands-on exposure across statutory & tax audits, GST return reconciliations, income tax computations, and day-to-day client accounting queries.',
+    details: [
+      'Prepared and reviewed corporate & individual ITR computations, TDS returns, and Tax Audit working papers.',
+      'Handled monthly GSTR-1 / GSTR-3B filings, GSTR-2B input tax credit reconciliations, and annual GST working.',
+      'Assisted with statutory audits, ledger scrutiny, vouching, and finalization of financial statements.',
+    ],
+  },
+  {
+    id: 'ca-inter',
+    stage: 'CA Intermediate',
+    period: 'Cleared',
+    status: 'Both Groups Cleared',
+    institution: 'Institute of Chartered Accountants of India (ICAI)',
+    humanNote: 'The chapter where finance, law, and taxation genuinely started clicking.',
+    summary:
+      'Built strong fundamentals across Accounting, Corporate Law, Costing, Direct & Indirect Taxation, Auditing, and Financial Management.',
+    details: [
+      'Developed structured analytical habits around reading statutes, balance sheets, and cost structures.',
+      'Started combining Excel automation and personal finance study alongside ICAI coursework.',
+    ],
+  },
+  {
+    id: 'ca-foundation-bcom',
+    stage: 'CA Foundation & B.Com',
+    period: 'Where It Started',
+    status: 'Cleared',
+    institution: 'ICAI & Undergraduate Commerce',
+    humanNote: 'Learned double-entry accounting here — which literally inspired KhataGHAR later.',
+    summary:
+      'Established core accounting principles, business laws, economics, and quantitative aptitude before entering articleship and Intermediate.',
+    details: [
+      'Mastered double-entry bookkeeping mechanics that later inspired building KhataGHAR.',
+    ],
+  },
+];
+
+export const ARTICLESHIP_HIGHLIGHTS: ArticleshipHighlight[] = [
+  {
+    area: 'Direct Tax & ITRs',
+    summary:
+      'Income tax computations for individuals & businesses, capital gains schedules, TDS/TCS checks, and tax audit working.',
+    tools: 'Income Tax Portal · Excel · Schedules',
+    tone: 'yellow',
+  },
+  {
+    area: 'GST & ITC Matching',
+    summary:
+      'Monthly GSTR-1 & 3B filings, GSTR-2B vs books reconciliation, vendor mismatch follow-ups, and annual GST working.',
+    tools: 'GST Portal · TallyPrime · Excel Lookups',
+    tone: 'mint',
+  },
+  {
+    area: 'Audit & Financial Statements',
+    summary:
+      'Trial balance scrutiny, vouching, fixed asset & depreciation schedules, bank reconciliations, and balance sheet drafting.',
+    tools: 'TallyPrime · Ind AS / AS Checklists',
+    tone: 'sky',
+  },
+  {
+    area: 'Personal Finance & Markets',
+    summary:
+      'Studying mutual fund SIP discipline, reading annual reports, ROCE/ROE checks, and building sane personal budgets.',
+    tools: 'Annual Reports · Cash-Flow Models',
+    tone: 'rose',
+  },
+];
+
+export const SKILL_MATRIX: SkillItem[] = [
+  {
+    name: 'Income Tax & Direct Tax Compliance',
+    category: 'tax',
+    categoryLabel: 'Tax & GST',
+    focus: 'ITR filings, capital gains, TDS/TCS checks & tax audit documentation',
+    tools: 'Income Tax Act · Portal · Schedules',
+  },
+  {
+    name: 'GST Compliance & ITC Reconciliation',
+    category: 'tax',
+    categoryLabel: 'Tax & GST',
+    focus: 'GSTR-1, GSTR-3B, GSTR-2B matching & annual return working',
+    tools: 'GST Portal · Reconciliation Templates',
+  },
+  {
+    name: 'Statutory & Tax Auditing',
+    category: 'audit',
+    categoryLabel: 'Audit & Accounts',
+    focus: 'Ledger scrutiny, vouching, internal control checks & working papers',
+    tools: 'Standards on Auditing · Checklists',
+  },
+  {
+    name: 'Financial Reporting & Bookkeeping',
+    category: 'audit',
+    categoryLabel: 'Audit & Accounts',
+    focus: 'Double-entry architecture, Ind AS / AS basics & balance sheet finalization',
+    tools: 'TallyPrime · Schedule III',
+  },
+  {
+    name: 'Excel & Financial Structuring',
+    category: 'finance',
+    categoryLabel: 'Finance & Tools',
+    focus: 'Clean reconciliation sheets, pivot summaries, cash-flow tracking & SIP planning',
+    tools: 'Microsoft Excel · Google Sheets',
+  },
+  {
+    name: 'Equity & Mutual Fund Basics',
+    category: 'finance',
+    categoryLabel: 'Finance & Tools',
+    focus: 'Reading annual reports, ROCE/ROE checks & disciplined personal budgeting',
+    tools: 'Annual Reports · Fundamental Ratios',
+  },
+  {
+    name: 'Frontend Web & UI Engineering',
+    category: 'code',
+    categoryLabel: 'Coding & Apps',
+    focus: 'Building fast, clean web tools that feel smooth on desktop and mobile',
+    tools: 'TypeScript · React · Tailwind · Framer Motion',
+  },
+  {
+    name: 'Local-First Storage & Privacy',
+    category: 'code',
+    categoryLabel: 'Coding & Apps',
+    focus: 'Offline data persistence, browser encryption APIs & portable JSON backups',
+    tools: 'SQLite · IndexedDB · Web Crypto API',
+  },
 ];
 
 export const APPS_DATA: AppProject[] = [
   {
     id: 'lifelog',
     name: 'LifeLog',
-    tagline: 'Sovereign Personal Operating System',
-    description: 'An offline-first personal operating system designed to reclaim your time, habits, and notes without subscription rent or cloud tracking.',
+    tagline: 'Offline study journal, habits & focus timer',
+    problemSolved:
+      'Built this during heavy CA study stretches because every focus app wanted a login or ₹400/month.',
+    description:
+      'A super-fast personal workspace for markdown notes, daily habits, and Pomodoro sessions — opens in a blink and keeps everything on your own device.',
     category: 'productivity',
     liveUrl: 'https://krrish1411.github.io/Lifelog-Releases/',
     previewUrl: 'https://krrish1411.github.io/Lifelog-Releases/',
-    themeColor: '#12855a',
-    badge: 'Zero-Cloud OS',
+    repoUrl: 'https://github.com/krrish1411',
+    themeColor: '#0f766e',
+    stickyTone: 'mint',
+    categoryLabel: 'Productivity',
     iconUrl: './assets/lifelog-icon.png',
-    features: [
-      'Sub-5ms instant boot time on any device',
-      'Native embedded SQLite storage — your data stays with you',
-      'Encrypted local markdown notes & Pomodoro deep focus',
-      'Pure peer-to-peer sync with zero external telemetry'
+    highlights: [
+      'Opens instantly — zero sign-up walls or cloud sync delays',
+      'Local SQLite / browser storage so your daily notes stay yours',
+      'Markdown notes + habit tracking + Pomodoro study timer in one place',
+      '100% free, open-source, and works completely offline',
     ],
-    techStack: ['Local-First', 'SQLite', 'Markdown', 'Pomodoro']
+    techStack: ['Local-First', 'SQLite', 'Markdown', 'Pomodoro'],
   },
   {
     id: 'khataghar',
     name: 'KhataGHAR',
-    tagline: 'Sovereign Wealth & Financial Ledger',
-    description: 'A 100% offline personal wealth engine built with double-entry accounting discipline, confidential expense tracking, and local encryption.',
+    tagline: 'CA-style double-entry personal money ledger',
+    problemSolved:
+      'Built this because normal expense trackers break basic accounting rules (or ask for bank logins!).',
+    description:
+      'An offline personal finance tracker built with real double-entry discipline — track expenses, assets, liabilities, and net worth privately.',
     category: 'finance',
     liveUrl: 'https://krrish1411.github.io/KhataGHAR/',
     previewUrl: 'https://krrish1411.github.io/KhataGHAR/',
-    themeColor: '#0f766e',
-    badge: 'Wealth Engine',
+    repoUrl: 'https://github.com/krrish1411',
+    themeColor: '#1e3a5f',
+    stickyTone: 'sky',
+    categoryLabel: 'Personal Finance',
     iconUrl: './assets/khataghar-icon.svg',
-    features: [
-      '100% offline & client-encrypted balance sheet tracking',
-      'Zero bank-scraper integration — no credential exposure',
-      'Chartered accountant-grade double-entry verification',
-      'Granular cashflow analytics, net worth tracking & budgets'
+    highlights: [
+      'Real double-entry accounting so every rupee actually reconciles',
+      'No bank-scraping or risky account linking required',
+      'Clear monthly cash-flow charts, budgets, and net-worth summary',
+      'Saved locally in IndexedDB with one-click portable backups',
     ],
-    techStack: ['Encrypted Ledger', 'Double-Entry', 'IndexedDB', 'Net Worth Engine']
+    techStack: ['Double-Entry', 'IndexedDB', 'Offline Ledger', 'Cash Flow'],
   },
   {
     id: 'aegisvault',
     name: 'AegisVault',
-    tagline: 'Privacy-First Encrypted Digital Vault',
-    description: 'A sovereign digital bastion for your most sensitive credentials, records, and confidential notes with zero-knowledge cryptography.',
+    tagline: 'Lightweight local encrypted notes & password vault',
+    problemSolved:
+      'Built this as a quiet, self-owned locker for important IDs, credentials, and private notes.',
+    description:
+      'A minimal browser vault that encrypts sensitive records right on your device before saving, with easy encrypted JSON export whenever you want.',
     category: 'security',
     liveUrl: 'https://krrish1411.github.io/AegisVault/',
     previewUrl: 'https://krrish1411.github.io/AegisVault/',
-    themeColor: '#d97706',
-    badge: 'Security Bastion',
+    repoUrl: 'https://github.com/krrish1411',
+    themeColor: '#b45309',
+    stickyTone: 'yellow',
+    categoryLabel: 'Privacy Utility',
     iconUrl: './assets/aegisvault-icon.svg',
-    features: [
-      'Client-side zero-knowledge encryption architecture',
-      'Zero server backdoors, zero analytics trackers',
-      'Hardened cryptographic primitives with local key custody',
-      'Instant portable encrypted backup and JSON export'
+    highlights: [
+      'Client-side encryption using standard browser Web Crypto APIs',
+      'Zero external servers holding your passwords or personal docs',
+      'Fast, calm interface for finding what you need in seconds',
+      'Instant encrypted JSON export so you never get locked out',
     ],
-    techStack: ['Web Cryptography', 'Zero-Knowledge', 'Self-Sovereign']
-  }
+    techStack: ['Web Crypto API', 'Client-Encrypted', 'JSON Export'],
+  },
 ];
 
-export const MACRO_TOPICS: MacroTopic[] = [
-  {
-    id: 'rbi-mpc',
-    title: 'Reserve Bank of India & Monetary Policy Committee',
-    badge: 'Indian Economy • Monetary Policy',
-    region: 'india',
-    institution: 'Reserve Bank of India (RBI)',
-    summary: 'Evaluating the bi-monthly MPC interest rate decisions, policy stance, liquidity management via SDF/VRR, and inflation targeting within the 4% (±2%) tolerance corridor.',
-    metrics: [
-      { label: 'Policy Repo Rate', value: '6.50%', context: 'Maintained for monetary balance' },
-      { label: 'Inflation Target', value: '4.00%', context: 'Tolerance band: 2.0% - 6.0%' },
-      { label: 'Liquidity Stance', value: 'Neutral/Calibrated', context: 'Managing bank credit flow' }
-    ],
-    keyInsights: [
-      'Dissecting the balance between supporting India’s 7%+ GDP expansion while anchoring headline inflation.',
-      'Tracking core inflation momentum vs volatile food & vegetable price shocks in the CPI basket.',
-      'Analyzing Standing Deposit Facility (SDF) & Variable Rate Repo (VRR) auctions used to absorb or inject banking liquidity.'
-    ]
-  },
-  {
-    id: 'india-forex-growth',
-    title: 'India Forex Reserves, Rupee & Fiscal Milestones',
-    badge: 'Indian Economy • Fiscal & Forex',
-    region: 'india',
-    institution: 'Ministry of Finance & RBI',
-    summary: 'Monitoring India’s historic forex war chest, RBI’s active foreign exchange interventions to buffer USD/INR volatility, monthly GST revenue milestones, and fiscal deficit consolidation.',
-    metrics: [
-      { label: 'Forex Reserves', value: '>$680B+', context: 'Historic war-chest cushion' },
-      { label: 'Monthly GST Runs', value: '₹1.85L+ Cr', context: 'Strong domestic economic formalization' },
-      { label: 'Fiscal Deficit Target', value: '4.9% of GDP', context: 'Prudent path toward <4.5%' }
-    ],
-    keyInsights: [
-      'How RBI utilizes its multi-hundred billion dollar forex reserve to dampen wild speculative swings in the Indian Rupee (USD/INR).',
-      'Consistent ₹1.8+ lakh crore monthly GST collections indicating deep domestic consumption and tax formalization.',
-      'Monitoring FII/FPI foreign portfolio flows vs resilient domestic institutional investor (DII) mutual fund SIP capital.'
-    ]
-  },
-  {
-    id: 'us-fed-fomc',
-    title: 'US Federal Reserve Policy & Global Liquidity Cycles',
-    badge: 'Global Macro • Central Banking',
-    region: 'global',
-    institution: 'US Federal Reserve (FOMC)',
-    summary: 'Analyzing the global reserve currency monetary cycle: Fed Funds rate decisions, the Fed Dot Plot, Quantitative Tightening (QT) balance sheet runoff, and global currency repercussions.',
-    metrics: [
-      { label: 'Fed Funds Target', value: 'Policy Pivot', context: 'Shifting from hiking to recalibration' },
-      { label: 'US 10Y Treasury', value: 'Global Anchor', context: 'Benchmark for global cost of capital' },
-      { label: 'Dollar Index (DXY)', value: 'Liquidity Barometer', context: 'Drives emerging market capital flows' }
-    ],
-    keyInsights: [
-      'FOMC forward guidance and its immediate repricing effect on emerging market currencies including the Indian Rupee.',
-      'Quantitative Tightening (QT) mechanics and how global reverse repo (RRP) levels impact worldwide market liquidity.',
-      'Yield curve inversions and steepeners as predictive indicators of global macroeconomic regime shifts.'
-    ]
-  },
-  {
-    id: 'high-impact-releases',
-    title: 'High-Impact Macro Indicators & Catalysts',
-    badge: 'Global Catalysts • Volatility',
-    region: 'global',
-    institution: 'Labor & Economic Bureaus',
-    summary: 'Trading and analytical discipline around red-folder economic releases that trigger violent repricing across bond yields, currency pairs, and commodity baskets.',
-    metrics: [
-      { label: 'US NFP & Labor', value: 'Monthly Job Prints', context: 'First Friday employment surprise factor' },
-      { label: 'US CPI & Core PCE', value: 'Inflation Benchmark', context: 'Dictates Fed interest rate trajectory' },
-      { label: 'ISM Mfg & Services', value: 'Economic Expansion', context: 'Leading economic cycle survey' }
-    ],
-    keyInsights: [
-      'The difference between actual data prints vs consensus expectations and how market algorithms react to deviations.',
-      'Why Non-Farm Payrolls (NFP) and CPI days require extreme risk defense and capital preservation.',
-      'Understanding the transmission mechanism from US data releases to Asian morning market opens.'
-    ]
-  }
-];
+export const NGO_DATA = {
+  name: 'SK (Sanskriti) NGO',
+  stage: 'Day One · Building the Core Team',
+  headline: 'No big speeches yet — just gathering good people who actually show up.',
+  intro:
+    "I'd rather be completely honest than put fake impact counters on a website. Right now, SK (Sanskriti) NGO is at its starting line. I'm building a small, reliable core team of friends, students, and everyday helpers who want to support people locally in practical ways.",
+  principles: [
+    {
+      title: 'Small, Real Help Over Big Noise',
+      description:
+        'Starting with things we can genuinely pull off well — helping students with books & guidance, supporting local families with essentials, and showing up when people need a hand.',
+    },
+    {
+      title: 'A Core Team That Sticks Around',
+      description:
+        'Looking for grounded, friendly teammates who care more about consistent weekend action than taking photos for social media.',
+    },
+    {
+      title: 'Open Accounting From Rupee One',
+      description:
+        'Using my CA background to keep every rupee tracked cleanly and shared openly with everyone involved from the very first drive.',
+    },
+  ],
+  roles: [
+    {
+      title: 'Ground & Community Friends',
+      focus: 'Spot genuine local needs and help coordinate small, doable weekend drives.',
+      commitment: 'Flexible · Weekends',
+      tone: 'rose',
+    },
+    {
+      title: 'Student Mentors & Study Buddies',
+      focus: 'Help younger students with exam prep, basic career guidance, or study notes.',
+      commitment: '2–3 hrs / week',
+      tone: 'yellow',
+    },
+    {
+      title: 'Organizers & Builders',
+      focus: 'Help keep volunteers connected, track simple records, or spread the word.',
+      commitment: 'Remote or Local',
+      tone: 'mint',
+    },
+  ] as NgoRole[],
+};
+
+export const BEYOND_RESUME = {
+  hobbies: [
+    {
+      title: 'Half Marathon 2027 Prep',
+      note: 'Early morning runs, slowly stacking weekly mileage toward 21.1 km — my favorite way to build grit outside textbooks.',
+      tone: 'sky',
+      tilt: '-rotate-[0.7deg]',
+    },
+    {
+      title: 'Midnight Micro-Tools',
+      note: 'Getting randomly inspired at 11 PM to code a tiny tool that saves 10 minutes every morning.',
+      tone: 'yellow',
+      tilt: 'rotate-[0.7deg]',
+    },
+    {
+      title: 'Decoding Ordinary Businesses',
+      note: 'Flipping through annual reports to see how steady, unglamorous companies quietly compound for decades.',
+      tone: 'mint',
+      tilt: 'rotate-[0.5deg]',
+    },
+    {
+      title: 'Real Talks Over Chai',
+      note: 'Always down for honest conversations about life, running, finance, or tech ideas with grounded people.',
+      tone: 'rose',
+      tilt: '-rotate-[0.5deg]',
+    },
+  ] as HobbyItem[],
+  books: [
+    {
+      title: 'The Psychology of Money',
+      author: 'Morgan Housel',
+      takeaway: 'Taught me that staying calm and patient beats trying to be the smartest person in the room.',
+    },
+    {
+      title: 'Deep Work',
+      author: 'Cal Newport',
+      takeaway: 'Changed how I protect my CA study hours — and basically nudged me into building LifeLog.',
+    },
+    {
+      title: 'The Almanack of Naval Ravikant',
+      author: 'Eric Jorgenson',
+      takeaway: 'Simple mental models on compounding skills, staying authentic, and building quiet leverage.',
+    },
+  ] as BookPick[],
+};
 
 export const SOCIAL_LINKS: SocialLink[] = [
   {
     name: 'LinkedIn',
-    handle: 'krishpatel14',
+    handle: 'in/krishpatel14',
     url: 'https://www.linkedin.com/in/krishpatel14/',
     icon: 'linkedin',
-    category: 'professional'
+    category: 'professional',
+  },
+  {
+    name: 'GitHub',
+    handle: '@krrish1411',
+    url: 'https://github.com/krrish1411',
+    icon: 'github',
+    category: 'professional',
   },
   {
     name: 'Telegram',
     handle: '@Krrish_1411',
     url: 'https://t.me/Krrish_1411',
     icon: 'telegram',
-    category: 'messaging'
+    category: 'messaging',
   },
   {
     name: 'Instagram',
     handle: '@Krrish_1411',
     url: 'https://instagram.com/Krrish_1411',
     icon: 'instagram',
-    category: 'social'
+    category: 'social',
   },
   {
     name: 'Snapchat',
     handle: 'Krrish_1411',
     url: 'https://snapchat.com/add/Krrish_1411',
     icon: 'snapchat',
-    category: 'social'
-  },
-  {
-    name: 'GitHub',
-    handle: 'krrish1411',
-    url: 'https://github.com/krrish1411',
-    icon: 'github',
-    category: 'professional'
+    category: 'social',
   },
   {
     name: 'WhatsApp',
     handle: 'Krrish_1411',
-    url: '', // Username reserved for future rollout, no link as requested
+    url: '',
     icon: 'whatsapp',
-    category: 'messaging'
-  }
-];
-
-export const PHILOSOPHY_PILLARS = [
-  {
-    title: 'The Discipline of Chartered Accountancy',
-    subtitle: 'Truth in Numbers & Fiduciary Trust',
-    description: 'Clearing CA Final Group 1 and preparing for Group 2 is not just an academic achievement—it has shaped my worldview. It taught me statutory precision, the sacred value of capital, zero tolerance for financial deception, and how to read the true economic reality beneath surface balance sheets.'
+    category: 'messaging',
   },
-  {
-    title: 'Why I Build Sovereign Software',
-    subtitle: 'Digital Ownership Against Surveillance',
-    description: 'I build open-source tools not as an enterprise IT vendor, but out of necessity. Today, users are farmed for data and locked into subscription fees. I believe your daily journal, tasks, and wealth records belong to you alone. My apps are 100% offline, free forever, and hold zero telemetry.'
-  },
-  {
-    title: 'Taxation, Markets & Wealth Architecture',
-    subtitle: 'From Income Tax & GST to Equities & Mutual Funds',
-    description: 'Financial mastery requires understanding the full spectrum: managing personal balance sheets, Income Tax and GST compliance, mutual fund SIP asset allocation, fundamental analysis of Indian stock markets, and navigating volatile global foreign exchange markets.'
-  },
-  {
-    title: 'Sanskriti: Seva for Nature & Creation',
-    subtitle: 'The Ultimate Purpose of Knowledge',
-    description: 'Intellect and finance without compassionate service are hollow. Sanskriti NGO is my life dream: to rally a passionate community to plant trees, protect animal life, clean our environment, and discover our higher purpose in caring for God’s worldly creation.'
-  }
 ];

@@ -1,137 +1,214 @@
-import React from 'react';
-import { ShieldCheck, Heart, BookOpen, Layers } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import {
+  ArrowDownRight,
+  FileText,
+  Award,
+  Code2,
+  HeartHandshake,
+  Footprints,
+  Terminal,
+  Coffee,
+} from 'lucide-react';
+import { HERO_STICKY_NOTES, PROFILE } from '../data/portfolioData';
+import { TypingText } from './TypingText';
+import { TiltCard } from './TiltCard';
 
 interface HeroProps {
-  onNavigate?: (section: string) => void;
+  onOpenResume: () => void;
+  onScrollToSection: (sectionId: string) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
-  const handleNav = (sectionId: string, anchorId?: string) => {
-    if (onNavigate) {
-      onNavigate(sectionId);
-    }
-    if (anchorId) {
-      const el = document.getElementById(anchorId);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+const STICKY_CLASS_MAP = {
+  yellow: 'sticky-yellow',
+  mint: 'sticky-mint',
+  sky: 'sticky-sky',
+  rose: 'sticky-rose',
+};
+
+export const Hero: React.FC<HeroProps> = ({ onOpenResume, onScrollToSection }) => {
+  const shouldReduceMotion = useReducedMotion();
+  const [imgFailed, setImgFailed] = useState(false);
+
+  const getStickyIcon = (id: string) => {
+    switch (id) {
+      case 'ca':
+        return <Award className="w-4 h-4 shrink-0" />;
+      case 'code':
+        return <Code2 className="w-4 h-4 shrink-0" />;
+      case 'ngo':
+        return <HeartHandshake className="w-4 h-4 shrink-0" />;
+      default:
+        return <Footprints className="w-4 h-4 shrink-0" />;
     }
   };
 
+  const getTargetSection = (id: string) => {
+    if (id === 'code') return 'apps';
+    if (id === 'ngo') return 'ngo';
+    if (id === 'run') return 'beyond';
+    return 'ca';
+  };
+
+  const marqueeItems = [
+    'Manifesting CA This Result Day',
+    'Half Marathon 2027 Prep',
+    'Income Tax & GST',
+    'Offline-First Side Projects',
+    'SK / Sanskriti NGO',
+    'Open Source Code',
+  ];
+
   return (
-    <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 overflow-hidden border-b border-slate-200/80 dark:border-white/5">
-      
-      {/* Soft natural ambient glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/10 dark:bg-emerald-500/10 blur-[140px] rounded-full pointer-events-none -z-10" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* Left Column: Human Narrative & Credentials */}
-          <div className="lg:col-span-7 flex flex-col items-start">
-            
-            {/* Country & Academic Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700/50 text-emerald-900 dark:text-emerald-200 text-xs font-bold mb-6 shadow-xs">
-              <span className="text-sm">🇮🇳</span>
-              <span>Based in India • CA Finalist (G1 Cleared, G2 Prep)</span>
-            </div>
-
-            {/* Headline */}
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15] mb-6">
-              Financial Prudence,{' '}
-              <span className="text-emerald-700 dark:text-emerald-400">
-                Sovereign Software
-              </span>{' '}
-              &amp; Purposeful Seva.
-            </h1>
-
-            {/* Editorial Bio for Non-Coders & Professional Visitors */}
-            <p className="text-slate-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl font-sans font-medium">
-              Hi, I'm <strong className="text-slate-900 dark:text-white font-extrabold">Krish Patel</strong>. I bridge the statutory discipline of Chartered Accountancy—with deep expertise in <strong className="text-slate-900 dark:text-white">Taxation, GST, Accounts, Wealth Planning, Mutual Funds &amp; Stock Markets</strong>—with local-first software craftsmanship. I create zero-cloud tools like <strong className="text-slate-900 dark:text-white">LifeLog</strong>, <strong className="text-slate-900 dark:text-white">KhataGHAR</strong>, and <strong className="text-slate-900 dark:text-white">AegisVault</strong> to solve everyday challenges with 100% data custody. Beyond finance and code, I analyze macroeconomic policy (RBI &amp; US Fed) and strive to lead <strong className="text-rose-700 dark:text-rose-400 font-bold">Sanskriti NGO</strong> to serve nature and all creation.
-            </p>
-
-            {/* Call to Action Buttons with Guaranteed Solid Contrast */}
-            <div className="flex flex-wrap items-center gap-3.5 mb-10">
-              <button
-                onClick={() => handleNav('apps', 'apps')}
-                style={{ backgroundColor: '#12855a', color: '#ffffff' }}
-                className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-md hover:shadow-lg hover:-translate-y-1 transition-all text-sm cursor-pointer"
-              >
-                <Layers className="w-4 h-4 text-white" />
-                <span className="text-white">Explore Sovereign Apps</span>
-              </button>
-
-              <button
-                onClick={() => handleNav('story', 'philosophy')}
-                className="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white border-2 border-slate-300 dark:border-slate-600 px-5 py-3.5 rounded-xl font-bold text-sm hover:-translate-y-1 transition-all shadow-xs cursor-pointer"
-              >
-                <BookOpen className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-                <span>Read My Philosophy</span>
-              </button>
-
-              <button
-                onClick={() => handleNav('ngo', 'ngo')}
-                className="flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/50 text-rose-800 dark:text-rose-200 border-2 border-rose-300 dark:border-rose-700 px-4 py-3.5 rounded-xl font-bold text-sm hover:-translate-y-1 transition-all cursor-pointer"
-              >
-                <Heart className="w-4 h-4 fill-rose-600/40 text-rose-600 dark:text-rose-400" />
-                <span>Sanskriti NGO</span>
-              </button>
-            </div>
-
-            {/* Key Value Metrics */}
-            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-slate-300 dark:border-white/10 w-full max-w-lg">
-              <div>
-                <div className="font-display text-2xl font-black text-slate-900 dark:text-white">3 Apps</div>
-                <div className="text-xs text-slate-600 dark:text-slate-300 font-semibold">Open Source &amp; Live</div>
+    <section id="top" className="notebook-dots pt-28 sm:pt-32 lg:pt-36 pb-10 border-b border-line">
+      <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+        {/* Split-Screen Live Hero */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          {/* Left Column */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 flex flex-col justify-between py-1"
+          >
+            <div>
+              {/* Warm Greeting Kicker */}
+              <div className="flex flex-wrap items-center gap-2 text-sm sm:text-[15px] font-medium text-ink-muted mb-5">
+                <Coffee className="w-4 h-4 text-accent" />
+                <span className="font-semibold text-ink">{PROFILE.greeting}</span>
+                <span aria-hidden="true">·</span>
+                <span>{PROFILE.location}</span>
+                <span aria-hidden="true">·</span>
+                <span className="ink-forest">CA Finalist (G1 Cleared)</span>
               </div>
-              <div>
-                <div className="font-display text-2xl font-black text-emerald-700 dark:text-emerald-400">100% Offline</div>
-                <div className="text-xs text-slate-600 dark:text-slate-300 font-semibold">Zero Cloud Lock-in</div>
-              </div>
-              <div>
-                <div className="font-display text-2xl font-black text-amber-700 dark:text-amber-400">CA Final</div>
-                <div className="text-xs text-slate-600 dark:text-slate-300 font-semibold">G1 Cleared • G2 Prep</div>
-              </div>
-            </div>
 
-          </div>
+              {/* Expressive Headline */}
+              <h1 className="font-display balance-text text-4xl sm:text-5xl lg:text-[3.6rem] font-bold tracking-tight text-ink leading-[1.09] mb-6">
+                {PROFILE.headlineLead}{' '}
+                <span className="marker-highlight italic font-serif">{PROFILE.headlineHighlight}</span>{' '}
+                {PROFILE.headlineEnd}
+              </h1>
 
-          {/* Right Column: High-Res Portrait Frame with Animated Pop-Up Hover Effect */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-sm sm:max-w-md group cursor-pointer">
-              
-              {/* Decorative ambient glow */}
-              <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-emerald-500/30 via-emerald-500/20 to-amber-500/20 dark:from-emerald-500/20 dark:to-amber-500/20 blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-              {/* Portrait Container with Interactive 3D Pop-Up Lift */}
-              <div className="relative rounded-3xl overflow-hidden border-2 border-slate-300 dark:border-white/20 bg-white dark:bg-[#121715] shadow-xl group-hover:scale-[1.03] group-hover:-translate-y-2 group-hover:shadow-2xl transition-all duration-300">
-                <img
-                  src="./assets/krish-portrait.jpg"
-                  alt="Krish Patel — CA Finalist and Sovereign Software Craftsman"
-                  className="w-full h-auto object-cover max-h-[500px] group-hover:scale-105 transition-transform duration-500"
+              {/* Live Typing Bar */}
+              <div className="theme-surface px-4 py-3.5 mb-6 flex items-center gap-3 max-w-2xl">
+                <Terminal className="w-4 h-4 text-accent shrink-0" />
+                <span className="text-sm font-mono text-ink-subtle shrink-0">right now:</span>
+                <TypingText
+                  phrases={PROFILE.typingLines}
+                  className="text-sm sm:text-[15px] font-mono font-medium text-ink truncate"
                 />
+              </div>
 
-                {/* Floating caption card */}
-                <div className="absolute bottom-4 left-4 right-4 bg-white/95 dark:bg-[#090d0b]/95 backdrop-blur-md rounded-2xl p-4 border border-slate-300 dark:border-white/15 shadow-lg group-hover:border-emerald-500 dark:group-hover:border-emerald-500 transition-colors">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="font-display font-extrabold text-slate-900 dark:text-white text-base">
-                        Krish Patel
-                      </div>
-                      <div className="text-xs text-slate-600 dark:text-slate-300 font-medium">
-                        CA Finalist • Problem Solver • India 🇮🇳
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 border border-emerald-300 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-200 text-xs font-bold">
-                      <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-                      <span>Verified</span>
-                    </div>
+              {/* Conversational Intro */}
+              <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl mb-8">
+                I&apos;m a <span className="highlight-amber">CA Finalist</span> with Group 1 cleared —
+                manifesting becoming a Chartered Accountant this result day. Between auditing, taxes, and
+                running prep for a <span className="highlight-sky">2027 Half Marathon</span>, I build{' '}
+                <span className="highlight-sage">small free apps</span> people can use offline and am slowly
+                putting together <span className="ink-rose">SK (Sanskriti) NGO</span> with friends who care.
+              </p>
+            </div>
+
+            {/* Primary CTA + Resume Link */}
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <motion.button
+                type="button"
+                whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                onClick={() => onScrollToSection('about')}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-btn bg-accent hover:bg-accent-hover text-accent-fg text-sm sm:text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas whitespace-nowrap shrink-0"
+              >
+                <span>Come Meet Me</span>
+                <ArrowDownRight className="w-4 h-4" />
+              </motion.button>
+
+              <motion.button
+                type="button"
+                whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                onClick={onOpenResume}
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-btn bg-surface border-[1.5px] border-line hover:border-line-strong text-ink text-sm sm:text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent whitespace-nowrap shrink-0"
+              >
+                <FileText className="w-4 h-4 text-accent" />
+                <span>Skip to Formal CV</span>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Crisp Portrait Frame */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 flex"
+          >
+            <TiltCard liftY={-4} className="w-full flex">
+              <div className="relative w-full min-h-[360px] sm:min-h-[430px] lg:min-h-[480px] rounded-theme overflow-hidden border-[1.5px] border-line-strong/60 bg-surface-subtle shadow-lg group">
+                {!imgFailed ? (
+                  <img
+                    src={PROFILE.portraitUrl}
+                    alt="Krish Patel portrait"
+                    referrerPolicy="no-referrer"
+                    onError={() => setImgFailed(true)}
+                    className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-surface-subtle">
+                    <span className="font-display text-4xl font-bold text-ink mb-2">KP</span>
+                    <span className="text-sm text-ink-muted">{PROFILE.name}</span>
+                  </div>
+                )}
+
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-6 py-5">
+                  <div className="text-base font-semibold text-white">{PROFILE.name}</div>
+                  <div className="text-sm text-white/90">
+                    CA Finalist · Indie coder · 2027 Half Marathoner in progress
                   </div>
                 </div>
-
               </div>
+            </TiltCard>
+          </motion.div>
+        </div>
 
-            </div>
-          </div>
+        {/* Crisp Mouse-Spotlight Pop-Up Cards Below Hero */}
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+        >
+          {HERO_STICKY_NOTES.map((note) => (
+            <TiltCard key={note.id} liftY={-5} className="flex">
+              <button
+                type="button"
+                onClick={() => onScrollToSection(getTargetSection(note.id))}
+                className={`${STICKY_CLASS_MAP[note.tone]} w-full p-5 sm:p-6 text-left cursor-pointer`}
+              >
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <span className="text-[13px] font-mono font-semibold opacity-90">
+                    {note.label}
+                  </span>
+                  {getStickyIcon(note.id)}
+                </div>
+                <div className="font-display text-xl font-bold leading-snug mb-1.5">
+                  {note.title}
+                </div>
+                <div className="text-[14.5px] leading-relaxed opacity-95">{note.sub}</div>
+              </button>
+            </TiltCard>
+          ))}
+        </motion.div>
+      </div>
 
+      {/* Kinetic Editorial Ribbon */}
+      <div className="mt-12 pt-4 border-t border-line overflow-hidden select-none" aria-hidden="true">
+        <div className="flex w-max animate-subtle-marquee text-sm font-medium text-ink-muted tracking-wide">
+          {[...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, index) => (
+            <span key={index} className="inline-flex items-center whitespace-nowrap">
+              <span className="px-4">{item}</span>
+              <span className="text-line-strong">·</span>
+            </span>
+          ))}
         </div>
       </div>
     </section>

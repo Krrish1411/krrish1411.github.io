@@ -1,211 +1,133 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Sun, Moon, Coffee, Heart, BookOpen, Layers, TrendingUp, Send } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
+import React, { useState } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
+import { ViewMode } from '../types';
 
 interface NavbarProps {
+  viewMode: ViewMode;
   activeSection: string;
-  onSelectSection: (section: string) => void;
+  onToggleViewMode: () => void;
+  onNavigateSection: (sectionId: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ activeSection, onSelectSection }) => {
-  const { theme, toggleTheme } = useTheme();
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const NAV_LINKS = [
+  { id: 'about', label: 'About' },
+  { id: 'ca', label: 'CA & CV' },
+  { id: 'apps', label: 'Apps' },
+  { id: 'ngo', label: 'SK NGO' },
+  { id: 'connect', label: 'Connect' },
+];
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+export const Navbar: React.FC<NavbarProps> = ({
+  viewMode,
+  activeSection,
+  onToggleViewMode,
+  onNavigateSection,
+}) => {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
-  const navLinks = [
-    { id: 'story', name: 'Story & Finance', icon: BookOpen },
-    { id: 'ngo', name: 'Sanskriti NGO', icon: Heart },
-    { id: 'apps', name: 'Sovereign Apps', icon: Layers },
-    { id: 'macro', name: 'Macro & Economy', icon: TrendingUp },
-    { id: 'contact', name: 'Connect', icon: Send },
-  ];
-
-  const handleNavClick = (sectionId: string) => {
-    onSelectSection(sectionId);
-    setIsMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleLinkClick = (sectionId: string) => {
+    setMobileOpen(false);
+    onNavigateSection(sectionId);
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full ${
-        isScrolled
-          ? 'glass-nav shadow-sm py-2.5 bg-white/95 dark:bg-[#090d0b]/95 border-b border-slate-200 dark:border-white/10'
-          : 'bg-white/85 dark:bg-[#090d0b]/85 backdrop-blur-md py-3.5 border-b border-slate-200/60 dark:border-white/5'
-      }`}
-    >
-      {/* Full width container spanning edge-to-edge without dead margin */}
-      <div className="w-full px-4 sm:px-6 md:px-8 xl:px-10 flex items-center justify-between">
-        
-        {/* Brand with Krish's Photo Avatar */}
-        <button
-          onClick={() => handleNavClick('story')}
-          className="flex items-center gap-3 group text-left flex-shrink-0"
+    <header className="no-print fixed top-0 inset-x-0 z-50 theme-header">
+      {/* Strict 3-Zone Top Bar Contract */}
+      <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Single text element wordmark */}
+        <a
+          href="#top"
+          onClick={(e) => {
+            e.preventDefault();
+            handleLinkClick('top');
+          }}
+          className="font-display text-lg font-bold tracking-tight text-ink hover:text-accent transition-colors whitespace-nowrap shrink-0"
         >
-          <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-emerald-600 shadow-md group-hover:scale-105 group-hover:border-emerald-500 transition-all flex-shrink-0 bg-slate-200 dark:bg-slate-800">
-            <img
-              src="./assets/krish-avatar.jpg"
-              alt="Krish Patel Profile"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-display font-extrabold text-slate-900 dark:text-white text-base tracking-tight group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
-              Krish Patel
-            </span>
-            <span className="text-[11px] font-sans text-slate-600 dark:text-slate-400 font-medium">
-              CA Finalist &amp; Sovereign Craftsman
-            </span>
-          </div>
-        </button>
+          Krish Patel
+        </a>
 
-        {/* Desktop Section Navigation Tabs */}
-        <nav className="hidden lg:flex items-center gap-1 bg-slate-100/90 dark:bg-white/5 p-1 rounded-full border border-slate-300/80 dark:border-white/10 backdrop-blur-md shadow-inner">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.id;
+        {/* Zone 2: 5 clean single-line text navigation links */}
+        <nav className="hidden md:flex items-center gap-7" aria-label="Primary navigation">
+          {NAV_LINKS.map((link) => {
+            const isActive = viewMode === 'story' && activeSection === link.id;
             return (
-              <button
+              <a
                 key={link.id}
-                onClick={() => handleNavClick(link.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 ${
-                  isActive
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-white hover:bg-white dark:hover:bg-white/10'
+                href={`#${link.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLinkClick(link.id);
+                }}
+                className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  isActive ? 'text-ink' : 'text-ink-muted hover:text-ink'
                 }`}
-                style={isActive ? { backgroundColor: '#12855a', color: '#ffffff' } : {}}
               >
-                <span>{link.name}</span>
-              </button>
+                {link.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="navActiveUnderline"
+                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-accent rounded-full"
+                  />
+                )}
+              </a>
             );
           })}
-
-          {/* Toggle All Sections */}
-          <button
-            onClick={() => handleNavClick('all')}
-            className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
-              activeSection === 'all'
-                ? 'bg-slate-800 text-white dark:bg-white dark:text-black shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            All
-          </button>
         </nav>
 
-        {/* Right Actions: Theme Toggle + Support */}
-        <div className="hidden sm:flex items-center gap-3 flex-shrink-0">
-          
-          {/* Light / Dark Mode Toggle */}
+        {/* Zone 3: Single primary action */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
-            onClick={toggleTheme}
-            className="p-2.5 rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors shadow-xs"
-            title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
-            aria-label="Toggle Theme"
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              onToggleViewMode();
+            }}
+            className="px-4 py-2 rounded-btn bg-accent hover:bg-accent-hover text-accent-fg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
           >
-            {theme === 'light' ? (
-              <Moon className="w-4 h-4 text-slate-800" />
-            ) : (
-              <Sun className="w-4 h-4 text-amber-400" />
-            )}
+            {viewMode === 'cv' ? 'Story View' : 'Resume / CV'}
           </button>
 
-          {/* Buy Me a Coffee Direct Link */}
-          <a
-            href="https://buymeacoffee.com/Krrish1411"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-[#FFDD00] hover:bg-[#ffe633] text-black px-4 py-2 rounded-full font-bold text-xs tracking-wide shadow-sm hover:shadow transition-all"
-          >
-            <Coffee className="w-3.5 h-3.5 fill-black" />
-            <span>Fuel Releases &amp; NGO</span>
-          </a>
-
-          {/* Sanskriti NGO Button */}
           <button
-            onClick={() => handleNavClick('ngo')}
-            className="flex items-center gap-1.5 bg-rose-100 dark:bg-rose-500/15 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-500/30 px-3.5 py-2 rounded-full text-xs font-bold hover:bg-rose-200 dark:hover:bg-rose-500/25 transition-all"
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="md:hidden p-2 rounded-btn border border-line text-ink hover:border-line-strong transition-colors"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
           >
-            <Heart className="w-3.5 h-3.5 fill-rose-600/40 text-rose-600 dark:text-rose-400" />
-            <span>Sanskriti NGO</span>
+            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
-
-        {/* Mobile Actions: Theme Toggle + Menu */}
-        <div className="flex sm:hidden items-center gap-2">
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 text-slate-800 dark:text-slate-200"
-            aria-label="Toggle Theme"
-          >
-            {theme === 'light' ? <Moon className="w-4 h-4 text-slate-800" /> : <Sun className="w-4 h-4 text-amber-400" />}
-          </button>
-
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 text-slate-800 dark:text-slate-200"
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-
       </div>
 
-      {/* Mobile Menu Drawer */}
-      {isMobileMenuOpen && (
-        <div className="sm:hidden bg-white dark:bg-[#090d0b] border-b border-slate-300 dark:border-white/10 px-4 pt-3 pb-6 flex flex-col gap-2 shadow-lg">
-          <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-3 py-1">
-            Browse Sections
-          </div>
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.id;
-            return (
-              <button
-                key={link.id}
-                onClick={() => handleNavClick(link.id)}
-                className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-bold text-left transition-colors ${
-                  isActive
-                    ? 'bg-emerald-600 text-white'
-                    : 'text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5'
-                }`}
-                style={isActive ? { backgroundColor: '#12855a', color: '#ffffff' } : {}}
-              >
-                <span>{link.name}</span>
-                {isActive && <span className="text-xs">Active</span>}
-              </button>
-            );
-          })}
-          
-          <button
-            onClick={() => handleNavClick('all')}
-            className={`px-3 py-2.5 rounded-xl text-sm font-bold text-left transition-colors ${
-              activeSection === 'all'
-                ? 'bg-slate-800 text-white dark:bg-white dark:text-black'
-                : 'text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5'
-            }`}
-          >
-            View All Sections (Continuous Scroll)
-          </button>
+      {/* Subtle Scroll-Progress Hairline (Story mode only) */}
+      {viewMode === 'story' && (
+        <motion.div
+          style={{ scaleX, transformOrigin: '0% 50%' }}
+          className="h-[2px] bg-accent w-full"
+        />
+      )}
 
-          <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex flex-col gap-2">
-            <a
-              href="https://buymeacoffee.com/Krrish1411"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 bg-[#FFDD00] text-black py-2.5 rounded-xl font-bold text-xs"
+      {/* Clean Mobile Drawer */}
+      {mobileOpen && (
+        <div className="md:hidden bg-surface border-b border-line px-5 py-4 space-y-1">
+          {NAV_LINKS.map((link) => (
+            <button
+              key={link.id}
+              type="button"
+              onClick={() => handleLinkClick(link.id)}
+              className="block w-full text-left py-2.5 px-2 text-sm font-medium text-ink hover:text-accent transition-colors"
             >
-              <Coffee className="w-4 h-4" />
-              <span>Fuel Releases &amp; Sanskriti NGO</span>
-            </a>
-          </div>
+              {link.label}
+            </button>
+          ))}
         </div>
       )}
     </header>
