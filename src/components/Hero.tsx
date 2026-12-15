@@ -52,11 +52,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onScrollToSection }) =
 
   const marqueeItems = [
     'Manifesting CA This Result Day',
-    'Half Marathon 2027 Prep',
-    'Income Tax & GST',
-    'Offline-First Side Projects',
-    'SK / Sanskriti NGO',
-    'Open Source Code',
+    'Pure 5K Unlocked · 7K Next (2027 Half Marathon)',
+    'IPO Consolidation & Direct Tax',
+    'Pure Arch Linux · Zero Windows',
+    'AI Workflow Builder',
+    'SK / Sanskriti NGO · Seva First',
   ];
 
   return (
@@ -89,23 +89,31 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onScrollToSection }) =
                 {PROFILE.headlineEnd}
               </h1>
 
-              {/* Live Typing Bar */}
-              <div className="theme-surface px-4 py-3.5 mb-6 flex items-center gap-3 max-w-2xl">
-                <Terminal className="w-4 h-4 text-accent shrink-0" />
-                <span className="text-sm font-mono text-ink-subtle shrink-0">right now:</span>
-                <TypingText
-                  phrases={PROFILE.typingLines}
-                  className="text-sm sm:text-[15px] font-mono font-medium text-ink truncate"
-                />
+              {/* Live Typing Bar (Full Wrap on Mobile, Inline on Desktop) */}
+              <div className="theme-surface px-4 py-3.5 mb-6 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 max-w-2xl">
+                <div className="inline-flex items-center gap-2 shrink-0">
+                  <Terminal className="w-4 h-4 text-accent shrink-0" />
+                  <span className="text-xs sm:text-sm font-mono font-semibold text-ink-subtle">
+                    right now:
+                  </span>
+                </div>
+                <div className="min-h-[2.6rem] sm:min-h-[1.5rem] flex items-center w-full sm:w-auto">
+                  <TypingText
+                    phrases={PROFILE.typingLines}
+                    className="text-sm sm:text-[15px] font-mono font-medium text-ink leading-snug break-words"
+                  />
+                </div>
               </div>
 
               {/* Conversational Intro */}
               <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl mb-8">
-                I&apos;m a <span className="highlight-amber">CA Finalist</span> with Group 1 cleared —
-                manifesting becoming a Chartered Accountant this result day. Between auditing, taxes, and
-                running prep for a <span className="highlight-sky">2027 Half Marathon</span>, I build{' '}
-                <span className="highlight-sage">small free apps</span> people can use offline and am slowly
-                putting together <span className="ink-rose">SK (Sanskriti) NGO</span> with friends who care.
+                I&apos;m a <span className="highlight-amber">CA Finalist from Ahmedabad</span> with
+                Group 1 cleared — manifesting becoming a Chartered Accountant this result day.
+                Between 3+ years of real articleship, training from a{' '}
+                <span className="highlight-sky">non-stop 5K toward a 2027 Half Marathon</span>, and
+                running <span className="highlight-sage">pure Arch Linux</span> with AI workflows, I
+                build free offline apps and am gathering a{' '}
+                <span className="ink-rose font-semibold">Seva-first team for SK NGO</span>.
               </p>
             </div>
 
@@ -162,7 +170,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onScrollToSection }) =
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-6 py-5">
                   <div className="text-base font-semibold text-white">{PROFILE.name}</div>
                   <div className="text-sm text-white/90">
-                    CA Finalist · Indie coder · 2027 Half Marathoner in progress
+                    CA Finalist · Arch Linux tinkerer · Pure 5K → 2027 Half Marathon
                   </div>
                 </div>
               </div>

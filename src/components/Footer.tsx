@@ -24,7 +24,7 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="space-y-1">
             <div className="font-display text-base font-bold text-ink">{PROFILE.name}</div>
             <div className="text-sm text-ink-muted">
-              © {new Date().getFullYear()} {PROFILE.name} · CA Finalist · India
+              © {new Date().getFullYear()} {PROFILE.name} · CA Finalist · Ahmedabad, India
             </div>
           </div>
 

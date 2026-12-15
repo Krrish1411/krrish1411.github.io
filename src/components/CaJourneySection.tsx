@@ -5,8 +5,10 @@ import {
   FileText,
   GraduationCap,
   Briefcase,
+  Building2,
   BookOpenCheck,
   Award,
+  BadgeCheck,
   Receipt,
   FileSpreadsheet,
   Scale,
@@ -16,6 +18,7 @@ import {
 import {
   ARTICLESHIP_HIGHLIGHTS,
   CA_MILESTONES,
+  CERTIFICATIONS,
   SKILL_MATRIX,
 } from '../data/portfolioData';
 import { MotionReveal } from './MotionReveal';
@@ -35,7 +38,7 @@ const STICKY_CLASS_MAP = {
 };
 
 export const CaJourneySection: React.FC<CaJourneySectionProps> = ({ onOpenResume }) => {
-  const [expandedId, setExpandedId] = useState<string>('ca-final');
+  const [expandedId, setExpandedId] = useState<string>('ca-foundation');
   const [skillFilter, setSkillFilter] = useState<SkillFilter>('all');
 
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -111,8 +114,10 @@ export const CaJourneySection: React.FC<CaJourneySectionProps> = ({ onOpenResume
     switch (id) {
       case 'ca-final':
         return <Award className="w-4 h-4" />;
-      case 'articleship':
+      case 'articleship-govind':
         return <Briefcase className="w-4 h-4" />;
+      case 'articleship-pankaj':
+        return <Building2 className="w-4 h-4" />;
       case 'ca-inter':
         return <BookOpenCheck className="w-4 h-4" />;
       default:
@@ -308,10 +313,10 @@ export const CaJourneySection: React.FC<CaJourneySectionProps> = ({ onOpenResume
             </div>
           </div>
 
-          {/* Right: Crisp Spotlight Articleship & Finance Focus Cards */}
+          {/* Right: Crisp Spotlight Articleship Work + LinkedIn Certifications */}
           <div className="lg:col-span-5 space-y-4">
             <div className="text-lg font-display font-bold text-ink mb-2">
-              Real Stuff I've Worked On
+              Real Stuff I&apos;ve Worked On (3+ Yrs Articleship)
             </div>
 
             {ARTICLESHIP_HIGHLIGHTS.map((work, idx) => (
@@ -319,17 +324,45 @@ export const CaJourneySection: React.FC<CaJourneySectionProps> = ({ onOpenResume
                 <TiltCard liftY={-4}>
                   <div className={`${STICKY_CLASS_MAP[work.tone]} p-5 sm:p-6 space-y-2`}>
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-display text-lg font-bold">{work.area}</h3>
+                      <span className="text-[12.5px] font-mono font-semibold opacity-80">
+                        {work.firmTag}
+                      </span>
                       {getHighlightIcon(idx)}
                     </div>
-                    <p className="text-[15px] leading-relaxed opacity-95">{work.summary}</p>
-                    <div className="text-[13px] font-mono font-medium opacity-85 pt-1">
+                    <h3 className="font-display text-lg font-bold leading-snug">{work.area}</h3>
+                    <p className="text-[14.5px] leading-relaxed opacity-95">{work.summary}</p>
+                    <div className="text-[12.5px] font-mono font-medium opacity-85 pt-1">
                       {work.tools}
                     </div>
                   </div>
                 </TiltCard>
               </MotionReveal>
             ))}
+
+            {/* Clean Unboxed Certifications Card */}
+            <MotionReveal delay={0.22}>
+              <div className="theme-surface p-5 sm:p-6 space-y-3">
+                <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-line">
+                  <span className="font-display text-base font-bold text-ink">
+                    Certifications
+                  </span>
+                  <BadgeCheck className="w-4 h-4 text-accent shrink-0" />
+                </div>
+                <ul className="space-y-2">
+                  {CERTIFICATIONS.map((cert) => (
+                    <li
+                      key={cert.name}
+                      className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-sm"
+                    >
+                      <span className="font-semibold text-ink">{cert.name}</span>
+                      <span className="text-[12.5px] font-mono text-ink-subtle">
+                        {cert.category}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </MotionReveal>
           </div>
         </div>
 

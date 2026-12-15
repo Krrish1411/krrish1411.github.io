@@ -268,36 +268,35 @@
 }
 
 /* Harmonious Warm Journal text highlight & ink accent utilities */
-.highlight-amber {
-  background-color: rgba(232, 185, 84, 0.24);
-  color: #292014;
-  padding: 0.06em 0.3em;
+.highlight-amber,
+.highlight-sage,
+.highlight-sky,
+.highlight-rose {
+  padding: 0.05em 0.28em;
   border-radius: 5px;
   font-weight: 600;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.highlight-amber {
+  background-color: rgba(232, 185, 84, 0.28);
+  color: #292014;
 }
 
 .highlight-sage {
-  background-color: rgba(88, 155, 114, 0.18);
+  background-color: rgba(88, 155, 114, 0.2);
   color: #143322;
-  padding: 0.06em 0.3em;
-  border-radius: 5px;
-  font-weight: 600;
 }
 
 .highlight-sky {
-  background-color: rgba(56, 116, 178, 0.15);
+  background-color: rgba(56, 116, 178, 0.17);
   color: #142c47;
-  padding: 0.06em 0.3em;
-  border-radius: 5px;
-  font-weight: 600;
 }
 
 .highlight-rose {
-  background-color: rgba(196, 92, 108, 0.16);
+  background-color: rgba(196, 92, 108, 0.18);
   color: #4a1722;
-  padding: 0.06em 0.3em;
-  border-radius: 5px;
-  font-weight: 600;
 }
 
 .ink-forest {
@@ -421,14 +420,16 @@
 
 @media print {
   @page {
-    margin: 12mm;
-    size: A4;
+    margin: 11mm 13mm;
+    size: A4 portrait;
   }
 
   body,
   html {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #111827 !important;
+    font-size: 10pt !important;
+    line-height: 1.42 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -437,13 +438,48 @@
     display: none !important;
   }
 
+  .print-wrapper {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
   .print-sheet {
     box-shadow: none !important;
     border: none !important;
+    border-radius: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
     max-width: 100% !important;
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #111827 !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-heading {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+  }
+
+  .print-muted {
+    color: #374151 !important;
+  }
+
+  .print-subtle {
+    color: #4b5563 !important;
+  }
+
+  .print-accent {
+    color: #14532d !important;
+  }
+
+  a {
+    text-decoration: none !important;
   }
 }

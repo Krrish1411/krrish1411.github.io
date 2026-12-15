@@ -8,6 +8,7 @@ import {
   NotebookPen,
   Wallet,
   KeyRound,
+  FileSpreadsheet,
 } from 'lucide-react';
 import { AppProject } from '../types';
 import { APPS_DATA, PROFILE } from '../data/portfolioData';
@@ -18,7 +19,7 @@ interface AppsSectionProps {
   onPreviewApp: (app: AppProject) => void;
 }
 
-type AppCategory = 'all' | 'productivity' | 'finance' | 'security';
+type AppCategory = 'all' | 'office' | 'productivity' | 'finance' | 'security';
 
 const STICKY_CLASS_MAP = {
   yellow: 'sticky-yellow',
@@ -36,13 +37,15 @@ export const AppsSection: React.FC<AppsSectionProps> = ({ onPreviewApp }) => {
       : APPS_DATA.filter((app) => app.category === activeFilter);
 
   const filterOptions: { id: AppCategory; label: string }[] = [
-    { id: 'all', label: 'All 3 Apps' },
+    { id: 'all', label: 'All 4 Apps' },
+    { id: 'office', label: 'Office & PDF' },
     { id: 'productivity', label: 'Study & Notes' },
     { id: 'finance', label: 'Money Ledger' },
     { id: 'security', label: 'Privacy Vault' },
   ];
 
   const getAppIconFallback = (id: string) => {
+    if (id === 'paperdesk') return <FileSpreadsheet className="w-5 h-5 text-white" />;
     if (id === 'lifelog') return <NotebookPen className="w-5 h-5 text-white" />;
     if (id === 'khataghar') return <Wallet className="w-5 h-5 text-white" />;
     return <KeyRound className="w-5 h-5 text-white" />;
@@ -64,8 +67,8 @@ export const AppsSection: React.FC<AppsSectionProps> = ({ onPreviewApp }) => {
               </h2>
               <p className="text-base sm:text-[17px] text-ink-muted leading-relaxed">
                 Zero VC hype, <strong className="text-ink font-semibold">zero logins</strong>, zero
-                subscriptions. Every app here started as a late-night experiment to fix a daily
-                headache — try them live right inside this page.
+                uploads. Every tool here started as an experiment to remove real daily friction —
+                try all 4 live right inside this page.
               </p>
             </div>
 
@@ -103,8 +106,8 @@ export const AppsSection: React.FC<AppsSectionProps> = ({ onPreviewApp }) => {
           </div>
         </MotionReveal>
 
-        {/* Crisp Mouse-Spotlight Pop-Up App Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        {/* Crisp Balanced 2x2 Mouse-Spotlight App Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
           <AnimatePresence mode="popLayout">
             {filteredApps.map((app) => (
               <motion.div
@@ -124,7 +127,9 @@ export const AppsSection: React.FC<AppsSectionProps> = ({ onPreviewApp }) => {
                           className="w-12 h-12 rounded-[calc(var(--radius-card)-4px)] flex items-center justify-center p-2 border border-line overflow-hidden shrink-0 shadow-sm"
                           style={{
                             backgroundColor:
-                              app.id === 'khataghar'
+                              app.id === 'paperdesk'
+                                ? '#fdfcf9'
+                                : app.id === 'khataghar'
                                 ? '#101B2D'
                                 : app.id === 'aegisvault'
                                 ? '#0f172a'

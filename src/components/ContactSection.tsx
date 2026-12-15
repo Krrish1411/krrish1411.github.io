@@ -355,7 +355,7 @@ export const ContactSection = forwardRef<ContactSectionHandle>((_, ref) => {
                     <option value="general">General Hello / Conversation</option>
                     <option value="ca_career">CA, Finance, Tax or Career Opportunity</option>
                     <option value="ngo">SK (Sanskriti) NGO — Joining the Core Team</option>
-                    <option value="apps">Feedback on LifeLog, KhataGHAR or AegisVault</option>
+                    <option value="apps">Feedback on PaperDesk, LifeLog, KhataGHAR or AegisVault</option>
                     <option value="running">Half Marathon 2027 / Running Chat</option>
                   </select>
                 </div>

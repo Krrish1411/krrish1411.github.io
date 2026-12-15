@@ -1,36 +1,46 @@
 import {
   AppProject,
+  ArticleshipFirm,
   ArticleshipHighlight,
   BookPick,
   CaMilestone,
+  CertificationItem,
+  DeskKitGroup,
   HobbyItem,
   NgoRole,
+  PersonalSnapshotItem,
   QuickQuestion,
+  RunningMilestone,
   SkillItem,
   SocialLink,
+  StravaRunItem,
 } from '../types';
 
 export const PROFILE = {
   name: 'Krish Patel',
-  roleLine: 'CA Finalist (Group 1 Cleared) · Builder · Starting SK / Sanskriti NGO',
-  location: 'India',
+  roleLine: 'CA Finalist (Group 1 Cleared) · Arch Linux & AI Builder · Starting SK NGO',
+  location: 'Ahmedabad, Gujarat, India',
   email: 'getlifelog@proton.me',
+  cvEmail: 'krrishrpatel1411@gmail.com',
+  motto: 'Not the best, but always trying to be better everyday.',
   greeting: "Hey, I'm Krish.",
   headlineLead: 'CA Finalist by day,',
   headlineHighlight: 'curious builder',
-  headlineEnd: '& people-person always.',
+  headlineEnd: '& Seva-minded human always.',
   typingLines: [
     'manifesting becoming a CA this result day...',
-    'training for my 2027 Half Marathon...',
-    'building tiny offline apps at midnight...',
-    'gathering a real core team for SK NGO...',
+    'recovering from a non-stop 5K — 7K next toward 2027...',
+    'customizing Arch Linux & building 4 offline tools...',
+    'gathering genuine Seva-minded people for SK NGO...',
   ],
   heroIntro:
-    "Welcome to my corner of the internet. If you want the clean, straight-to-the-point CV, hit Resume up top. Otherwise, stick around — I'll walk you through my CA journey, my 2027 Half Marathon prep, the offline apps I end up coding, and the SK (Sanskriti) NGO team I'm slowly putting together.",
+    "I'm a CA Finalist from Ahmedabad with Group 1 cleared — manifesting becoming a Chartered Accountant this result day. Between 3+ years of real articleship, running from a pure 5K toward a Half Marathon in 2027, and tinkering on Arch Linux with AI, I build free zero-upload tools (PaperDesk, LifeLog, KhataGHAR, AegisVault) and am gathering a Seva-first team for SK (Sanskriti) NGO.",
   portraitUrl: './assets/krish-portrait.jpg',
   avatarUrl: './assets/krish-avatar.jpg',
   buyMeCoffeeUrl: 'https://buymeacoffee.com/Krrish1411',
   githubUrl: 'https://github.com/krrish1411',
+  linkedinUrl: 'https://www.linkedin.com/in/krishpatel14/',
+  portfolioUrl: 'krrish1411.github.io',
 };
 
 export const HERO_STICKY_NOTES = [
@@ -38,232 +48,382 @@ export const HERO_STICKY_NOTES = [
     id: 'ca',
     label: 'Big Milestone',
     title: 'Manifesting CA Title',
-    sub: 'Group 1 cleared — manifesting adding "CA" before my name this result day.',
+    sub: 'Group 1 cleared (May 2026) · Group 2 appeared (Nov 2026). 3+ yrs articleship.',
     tone: 'yellow' as const,
   },
   {
     id: 'code',
-    label: 'Side Habit',
-    title: '3 Live Offline Apps',
-    sub: 'Built to solve everyday annoyances — free & open-source.',
+    label: 'Arch Linux & AI',
+    title: '4 Free Offline Apps',
+    sub: 'PaperDesk (214 tools), LifeLog, KhataGHAR & AegisVault — zero uploads.',
     tone: 'mint' as const,
   },
   {
-    id: 'ngo',
-    label: 'Heart Project',
-    title: 'SK (Sanskriti) NGO',
-    sub: 'Day one. Gathering dependable people to help locally.',
-    tone: 'rose' as const,
+    id: 'run',
+    label: '2027 Half Marathon',
+    title: 'Pure 5K Unlocked',
+    sub: 'Just ran 5K non-stop (45 min, zero walking). Recovering now — 7K is next!',
+    tone: 'sky' as const,
   },
   {
-    id: 'run',
-    label: '2027 Goal',
-    title: 'Half Marathon Prep',
-    sub: 'Early morning runs, building mileage & discipline step by step.',
-    tone: 'sky' as const,
+    id: 'ngo',
+    label: 'Day One · Seva',
+    title: 'SK (Sanskriti) NGO',
+    sub: 'Gathering warm humans for Seva — people, animals, nature & spreading good.',
+    tone: 'rose' as const,
   },
 ];
 
 export const ABOUT_STORY = {
   heading: "Okay, so who is Krish when he's not staring at balance sheets?",
-  paragraphs: [
-    "Honestly, I'm someone who gets genuinely excited by two worlds that rarely sit at the same table: clean accounting and clean code. Doing Chartered Accountancy taught me how businesses actually breathe — where the money moves, how taxes work, and why honest numbers matter.",
-    "The coding side started completely by accident. I got tired of bloated apps asking for logins, monthly subscriptions, or my bank passwords just to track daily habits or personal expenses. So I built my own — fast, offline tools that just work. That's how LifeLog, KhataGHAR, and AegisVault happened.",
-    "Outside finance and code, I'm training steadily for a Half Marathon in 2027 and starting SK (Sanskriti) NGO the honest way — no big speeches or flashy claims, just gathering grounded friends who want to show up consistently for people around us.",
-  ],
   quickFacts: [
-    { label: 'Manifesting right now', value: 'Becoming a Chartered Accountant this result day' },
-    { label: '2027 personal challenge', value: 'Training steadily for a 21.1 km Half Marathon' },
-    { label: 'How I build software', value: 'Offline-first, zero bloat, built for daily use' },
-    { label: 'Always up for', value: 'Finance chats, app ideas, running tips & SK NGO teammates' },
+    { label: 'Based in', value: 'Ahmedabad, Gujarat, India' },
+    { label: 'Personal Rule', value: 'Once I decide something, I finish it — no excuses' },
+    { label: 'Daily OS & Speed', value: 'Pure Arch Linux (custom WM & shell) · 65–70 WPM' },
+    { label: 'Currently Reading', value: 'The Power of Your Subconscious Mind · Physical To-Do Notes' },
   ],
 };
 
-export const CONVERSATION_QA: QuickQuestion[] = [
+export const PERSONAL_SNAPSHOT: PersonalSnapshotItem[] = [
   {
-    id: 'ca-code',
-    prompt: 'Wait — a CA student who actually codes?',
-    tag: 'The combo',
-    tone: 'sky',
-    answer:
-      "Haha, yes! Most people think CA means living inside Excel forever (and honestly, I do love a good spreadsheet). Coding happened because whenever I ran into a daily annoyance — like tracking study hours or double-entry personal expenses — building a small web app felt way better than paying for 4 subscriptions.",
-  },
-  {
-    id: 'ca-prep',
-    prompt: 'How is the CA Final journey going?',
-    tag: 'Result day',
+    label: '01 · Decision & Grit',
+    title: 'The 10th-Std Bet That Shaped Me',
+    detail:
+      'Picked CA in 10th std when everyone chased engineering. Studied light-hearted without panic, yet pushed through a 104°F COVID fever for Foundation (294/400) and rallied after losing my grandfather to clear Inter both groups first try.',
     tone: 'yellow',
-    answer:
-      "Group 1 is already cleared, and right now I'm manifesting becoming a full Chartered Accountant this result day! Articleship gave me real hands-on practice with ITRs, GST reconciliations, and statutory audits — now just keeping fingers crossed and staying grounded.",
   },
   {
-    id: 'marathon',
-    prompt: 'Tell me about the 2027 Half Marathon goal!',
-    tag: 'Running',
+    label: '02 · Gamer → Arch Linux',
+    title: 'Lifelong Computer Guy · Zero Windows',
+    detail:
+      'Grew up as the home tech guy deeply hooked on video games (still love playing them!). That curiosity became a real engineering hobby — my PC runs pure Arch Linux with a custom window manager and shell, zero Windows.',
     tone: 'mint',
-    answer:
-      "After sitting at a study desk for years, I wanted a real physical challenge that rewards consistency over shortcuts. I'm building my running base steadily toward a 2027 Half Marathon (21.1 km) — early mornings, gradual mileage, and learning to enjoy the quiet grind.",
   },
   {
-    id: 'sk-ngo',
-    prompt: "What's the honest stage of SK (Sanskriti) NGO?",
-    tag: 'Community',
+    label: '03 · Intentional AI Craft',
+    title: 'Knowing Stacks, Context & Low Friction',
+    detail:
+      'I don\'t just paste shallow prompts — I explore how each language and tech stack works, write context-full prompts, manage token efficiency, and use AI to ship cleaner, low-friction tools like PaperDesk and LifeLog.',
+    tone: 'sky',
+  },
+  {
+    label: '04 · Ownership & Growth',
+    title: 'Physical Notebooks, Markets & Good Company',
+    detail:
+      'I want to steer my own life instead of running on autopilot — writing real physical to-do lists, reading mindset books, learning stock technical analysis, and sticking close to people who push each other to grow.',
     tone: 'rose',
-    answer:
-      "We're genuinely at Day One — and I'd rather be 100% honest about that than fake big impact numbers. Right now I'm meeting grounded people who care about helping students and local families, so we can start small, keep every rupee cleanly accounted for, and stick with it.",
   },
 ];
 
-export const CA_MILESTONES: CaMilestone[] = [
+export const DESK_KIT: DeskKitGroup[] = [
   {
-    id: 'ca-final',
-    stage: 'CA Final',
-    period: 'Current Milestone',
-    status: 'Group 1 Cleared · Manifesting CA This Result Day',
-    institution: 'Institute of Chartered Accountants of India (ICAI)',
-    humanNote: 'Group 1 cleared — manifesting becoming a Chartered Accountant this result day.',
-    summary:
-      'Cleared Group 1 covering Financial Reporting, Advanced Financial Management, and Advanced Auditing, with Group 2 covering Direct Tax, Indirect Tax (GST), and Integrated Business Solutions.',
-    details: [
-      'Built strong command over Ind AS financial reporting, audit standards, and corporate finance.',
-      'Applied Direct Tax case laws, GST compliance rules, and multi-disciplinary business analysis.',
+    category: 'Finance, Tax & Audit Stack',
+    items: [
+      { name: 'TallyPrime & Excel', role: 'Reconciliations, schedules, working papers & 65–70 WPM speed' },
+      { name: 'Income Tax & GST Portals', role: 'Forms 3CA/3CB/3CD, HNI ITRs, GSTR-9 & ITC matching' },
+      { name: 'Ind AS 110 / 116 & ICAI Standards', role: 'Group consolidation, ROU eliminations & Peer Review QC' },
     ],
   },
   {
-    id: 'articleship',
-    stage: 'CA Articleship Training',
-    period: '3 Years Practical',
-    status: 'Real-World Practice Exposure',
-    institution: 'Chartered Accountancy Firm · India',
-    humanNote: 'Where textbook sections turned into real client files, deadlines & chai breaks.',
+    category: 'System, Code & AI Workflow',
+    items: [
+      { name: 'Arch Linux + Custom WM & Shell', role: 'Minimal, keyboard-first daily driver with zero Windows bloat' },
+      { name: 'AI-Assisted Engineering', role: 'Context-rich prompting, stack evaluation & token-smart workflows' },
+      { name: 'React, TypeScript & Local-First', role: 'Shipping PaperDesk, LifeLog, KhataGHAR & AegisVault' },
+    ],
+  },
+];
+
+export const CONVERSATION_QA: QuickQuestion[] = [
+  {
+    id: 'why-ca',
+    prompt: 'Why did you pick CA back in 10th standard?',
+    tag: 'The origin',
+    tone: 'yellow',
+    answer:
+      'In 10th std everyone around me was chasing engineering while saying there wasn\'t much left in it — so I thought, "why not CA?" I barely knew every detail back then, but I live by one rule (and Ratan Tata\'s line): once I decide, I finish it and make my decision right.',
+  },
+  {
+    id: 'gamer-arch',
+    prompt: 'Wait — childhood gamer to pure Arch Linux & AI?',
+    tag: 'Tech roots',
+    tone: 'mint',
+    answer:
+      'Always been the "computer guy" at home! I played tons of video games growing up (and still love them), which sparked a real curiosity for software. Today my PC doesn\'t even have Windows — pure Arch Linux with a custom window manager & shell. AI supercharged that hobby: every app I build teaches me which stack, language, and context workflow cuts friction best.',
+  },
+  {
+    id: 'tough-chapters',
+    prompt: 'What kept you going through the hardest CA exams?',
+    tag: 'Real grit',
+    tone: 'sky',
+    answer:
+      'In Foundation (Dec 2021), I finished online Navkar lectures through a 104°F COVID fever and logged 10-hour days to score 294/400. Before Inter (Nov 2022), losing my grandfather broke me down and I missed mocks — then 1 month before exams I reminded myself how much he respected my CA decision, gave 100%, and cleared both groups on my first attempt!',
+  },
+  {
+    id: 'articleship-vibe',
+    prompt: 'What did you love most about your articleship years?',
+    tag: 'Growth circle',
+    tone: 'yellow',
+    answer:
+      'Two things: getting real range (from IPO consolidation & Ind AS 116 ROU eliminations at Pankaj R. Shah to full Direct Tax Audits & Peer Review at Govind R. Patel & Co.) and having senior friends who genuinely pushed each other to study and grow. Later I loved paying that forward by helping juniors understand concepts and work faster!',
+  },
+  {
+    id: 'marathon-real',
+    prompt: 'How is the 2027 Half Marathon training actually going?',
+    tag: 'Strava realness',
+    tone: 'sky',
+    answer:
+      'Just unlocked my first PURE non-stop 5K — zero walking, zero breaks, 45 minutes of pure hell! Currently recovering from that run. No fixed race date yet — the goal is completing a Half Marathon (21.1K) sometime in 2027, climbing steadily: 7K → 10K → 15K → 21.1K.',
+  },
+  {
+    id: 'sk-seva',
+    prompt: "What's the honest stage of SK (Sanskriti) NGO?",
+    tag: 'Seva first',
+    tone: 'rose',
+    answer:
+      'Zero fake claims — no project has started yet. Right now I\'m gathering enthusiastic, kind people who genuinely care about spreading good. There\'s no rigid box yet, only one fixed core: Seva — whether for people, animals, nature, or making our corner of the world a little kinder.',
+  },
+];
+
+// Reverse-chronological for Formal Printable CV (Standard CA Recruiter Format)
+export const ARTICLESHIP_FIRMS: ArticleshipFirm[] = [
+  {
+    id: 'govind-graphs',
+    firm: 'Govind R. Patel & Co.',
+    alias: 'now Graphs & Co.',
+    role: 'Article Assistant',
+    period: 'Feb 2024 – Mar 2026',
+    duration: '2 yrs 2 mos',
+    location: 'Ahmedabad, Gujarat',
     summary:
-      'Hands-on exposure across statutory & tax audits, GST return reconciliations, income tax computations, and day-to-day client accounting queries.',
+      'Led Direct Tax compliance, end-to-end Tax Audits (Forms 3CA/3CB/3CD), real-estate & business GST annual returns, Charitable Trust registrations, ICAI Peer Review quality control, and junior mentoring.',
+    bullets: [
+      'Executed end-to-end Tax Audits & tax vouching for individuals, partnership firms, and companies; prepared and verified Forms 3CA, 3CB, and 3CD.',
+      'Prepared and filed Income Tax Returns across high-net-worth (surcharge-applicable) individuals, partners, and senior citizens.',
+      'Prepared GSTR Annual Returns for real-estate/builder & regular clients, reconciling ITC matching and cross-verifying Tax Audit data against GST filings.',
+      'Managed Charitable Trust registration applications, department queries, and formal notice replies.',
+      'Coordinated the firm\'s ICAI Peer Review readiness — structured quality-control checklists, filtered and organized audit documentation, and managed the review workflow.',
+      'Mentored junior articles on tax/audit concepts, exam study doubts, and faster, lower-friction execution workflows.',
+    ],
+    tools: 'Income Tax Portal · Forms 3CA/3CB/3CD · GSTR-9 · TallyPrime · Excel',
+  },
+  {
+    id: 'pankaj-shah',
+    firm: 'Pankaj R. Shah & Associates',
+    alias: 'Chartered Accountants',
+    role: 'Article Assistant',
+    period: 'Jan 2023 – Feb 2024',
+    duration: '1 yr 2 mos',
+    location: 'Ahmedabad, Gujarat',
+    summary:
+      'Gained high-complexity corporate exposure across IPO Restated Consolidated Financials (Ind AS 110 & 116), listed-company audits, corporate GST reconciliations & revocations, State textile refunds, and government TDS/TCS compliance.',
+    bullets: [
+      'Collaborated with merchant bankers on Restated Consolidated Financial Information for a group IPO — consolidating subsidiary financials and executing complex inter-company eliminations, including Ind AS 116 inter-company ROU Asset & Lease Liability eliminations.',
+      'Performed audit vouching, interim financial reporting, and financial statement preparation for 1–2 listed entities alongside internal and statutory audit engagements.',
+      'Handled large-corporate GST reconciliations, drafted GST notice replies, and successfully revived a suspended GST registration for vendor compliance.',
+      'Assisted with State Government textile subsidy/refund applications and GST return certifications.',
+      'Executed GST TDS/TCS compliance for government companies alongside dedicated TDS/TCS audit working and return filings.',
+    ],
+    tools: 'Ind AS 110 & 116 · Listed Audits · GST Portal · TDS/TCS · Financial Statements',
+  },
+];
+
+// Chronological Story Timeline: CA Foundation → CA Inter → PRS → GRP → CA Final
+export const CA_MILESTONES: CaMilestone[] = [
+  {
+    id: 'ca-foundation',
+    stage: 'CA Foundation',
+    period: 'December 2021',
+    status: 'Cleared · 294 / 400 (73.5%)',
+    institution: 'Institute of Chartered Accountants of India (ICAI)',
+    humanNote:
+      'Decided on CA back in 10th std with a "finish what you start" rule — studied Navkar online lectures through a 104°F COVID fever and logged 10-hour days.',
+    summary:
+      'Scored 294/400 (73.5%) on first attempt after disciplined 10-hour study days during COVID, joining the CA Intermediate provisional batch even before results were out.',
     details: [
-      'Prepared and reviewed corporate & individual ITR computations, TDS returns, and Tax Audit working papers.',
-      'Handled monthly GSTR-1 / GSTR-3B filings, GSTR-2B input tax credit reconciliations, and annual GST working.',
-      'Assisted with statutory audits, ledger scrutiny, vouching, and finalization of financial statements.',
+      'Completed online Foundation coaching during the 2020–21 COVID wave despite pushing through a 104°F fever to never fall behind.',
+      'Mastered double-entry accounting foundations that later inspired building KhataGHAR.',
     ],
   },
   {
     id: 'ca-inter',
     stage: 'CA Intermediate',
-    period: 'Cleared',
-    status: 'Both Groups Cleared',
+    period: 'November 2022',
+    status: 'Both Groups Cleared · 1st Attempt',
     institution: 'Institute of Chartered Accountants of India (ICAI)',
-    humanNote: 'The chapter where finance, law, and taxation genuinely started clicking.',
+    humanNote:
+      'Lost my grandfather during exam prep and missed mocks — rallied 1 month out honoring his respect for my CA decision and cleared both groups first try.',
     summary:
-      'Built strong fundamentals across Accounting, Corporate Law, Costing, Direct & Indirect Taxation, Auditing, and Financial Management.',
+      'Cleared both groups in the very first attempt across Accounting, Corporate Law, Costing, Direct & Indirect Taxation, Auditing, and Financial Management.',
     details: [
-      'Developed structured analytical habits around reading statutes, balance sheets, and cost structures.',
-      'Started combining Excel automation and personal finance study alongside ICAI coursework.',
+      'Overcame a deeply personal family bereavement during preparation through a focused last-month strategy.',
+      'Combined rock-solid Group 1 preparation with smart, high-yield Group 2 execution to clear both groups together.',
     ],
   },
   {
-    id: 'ca-foundation-bcom',
-    stage: 'CA Foundation & B.Com',
-    period: 'Where It Started',
-    status: 'Cleared',
-    institution: 'ICAI & Undergraduate Commerce',
-    humanNote: 'Learned double-entry accounting here — which literally inspired KhataGHAR later.',
+    id: 'articleship-pankaj',
+    stage: 'Pankaj R. Shah & Associates',
+    period: 'Jan 2023 – Feb 2024',
+    status: 'Article Assistant · 1 yr 2 mos',
+    institution: 'IPO Consolidation, Listed Audits, Corporate GST & Govt TDS/TCS · Ahmedabad',
+    humanNote:
+      'Worked with merchant bankers on IPO restated consolidated financials (Ind AS 116 ROU eliminations!), listed audits & great seniors like friends who pushed everyone to grow.',
+    summary: ARTICLESHIP_FIRMS[1].summary,
+    details: ARTICLESHIP_FIRMS[1].bullets,
+  },
+  {
+    id: 'articleship-govind',
+    stage: 'Govind R. Patel & Co. (now Graphs & Co.)',
+    period: 'Feb 2024 – Mar 2026',
+    status: 'Article Assistant · 2 yrs 2 mos',
+    institution: 'Direct Tax, Tax Audit, GST Annual Returns, Peer Review & Junior Mentoring · Ahmedabad',
+    humanNote:
+      'Owned end-to-end tax audits (3CA/3CB/3CD), Peer Review QC, trust registrations & mentored juniors on concepts, studies, and fast low-friction workflows.',
+    summary: ARTICLESHIP_FIRMS[0].summary,
+    details: ARTICLESHIP_FIRMS[0].bullets,
+  },
+  {
+    id: 'ca-final',
+    stage: 'CA Final',
+    period: 'May 2026 & Nov 2026',
+    status: 'Group 1 Cleared · Awaiting Group 2 Result',
+    institution: 'Institute of Chartered Accountants of India (ICAI)',
+    humanNote:
+      'Cleared Group 1 in May 2026 pushing past a brutal AFM paper — gave Group 2 in Nov 2026, manifesting adding "CA" before my name this result day!',
     summary:
-      'Established core accounting principles, business laws, economics, and quantitative aptitude before entering articleship and Intermediate.',
+      'Cleared Group 1 (May 2026) covering Financial Reporting, Advanced Financial Management, and Advanced Auditing; appeared for Group 2 (Nov 2026) covering Direct Tax, Indirect Tax (GST), and Integrated Business Solutions.',
     details: [
-      'Mastered double-entry bookkeeping mechanics that later inspired building KhataGHAR.',
+      'Cleared Group 1 with strong scores despite a notoriously tough AFM paper.',
+      'Appeared for Group 2 in November 2026 — awaiting results while staying grounded and sharpening finance + tech skills.',
     ],
   },
 ];
 
+export const CERTIFICATIONS: CertificationItem[] = [
+  { name: 'SEBI — Investor Awareness Test', category: 'Capital Markets' },
+  { name: 'Business Analysis & Process Management', category: 'Process & Operations' },
+  { name: 'Investment Risk Management', category: 'Finance & Risk' },
+];
+
 export const ARTICLESHIP_HIGHLIGHTS: ArticleshipHighlight[] = [
   {
-    area: 'Direct Tax & ITRs',
+    area: 'IPO Restated Consolidation & Listed Audits',
+    firmTag: 'Pankaj R. Shah & Associates',
     summary:
-      'Income tax computations for individuals & businesses, capital gains schedules, TDS/TCS checks, and tax audit working.',
-    tools: 'Income Tax Portal · Excel · Schedules',
-    tone: 'yellow',
-  },
-  {
-    area: 'GST & ITC Matching',
-    summary:
-      'Monthly GSTR-1 & 3B filings, GSTR-2B vs books reconciliation, vendor mismatch follow-ups, and annual GST working.',
-    tools: 'GST Portal · TallyPrime · Excel Lookups',
-    tone: 'mint',
-  },
-  {
-    area: 'Audit & Financial Statements',
-    summary:
-      'Trial balance scrutiny, vouching, fixed asset & depreciation schedules, bank reconciliations, and balance sheet drafting.',
-    tools: 'TallyPrime · Ind AS / AS Checklists',
+      'Worked with merchant bankers on group IPO restated financials — consolidating subsidiaries & eliminating complex Ind AS 116 inter-company ROU assets/liabilities, plus vouching & interim financials for listed companies.',
+    tools: 'Ind AS 110 & 116 · Interim Reports · Statutory & Internal Audit',
     tone: 'sky',
   },
   {
-    area: 'Personal Finance & Markets',
+    area: 'Direct Tax & Forms 3CA / 3CB / 3CD',
+    firmTag: 'Govind R. Patel & Co. (Graphs & Co.)',
     summary:
-      'Studying mutual fund SIP discipline, reading annual reports, ROCE/ROE checks, and building sane personal budgets.',
-    tools: 'Annual Reports · Cash-Flow Models',
+      'End-to-end tax audits & vouching for individuals, firms, and companies; HNI surcharge, partner & senior citizen ITRs; plus Charitable Trust registrations, queries & notice replies.',
+    tools: 'Forms 3CA/3CB/3CD · Income Tax Portal · Trust Compliance',
+    tone: 'yellow',
+  },
+  {
+    area: 'Corporate GST, Revocations & State Refunds',
+    firmTag: 'Both Firms · 3+ Yrs Exposure',
+    summary:
+      'Large-company GST reconciliations, GSTR annual returns for builder/construction & regular clients, Tax Audit vs GST cross-checks, suspended GST revocation, State textile refunds & Govt GST TDS/TCS.',
+    tools: 'GSTR-9 · ITC Matching · Govt TDS/TCS · Notice Replies',
+    tone: 'mint',
+  },
+  {
+    area: 'ICAI Peer Review QC & Junior Mentoring',
+    firmTag: 'Govind R. Patel & Co. (Graphs & Co.)',
+    summary:
+      'Managed firm Peer Review readiness with structured QC checklists and organized documentation, while helping junior articles understand concepts, study smarter, and work faster.',
+    tools: 'Peer Review Checklists · Quality Control · 65–70 WPM Workflows',
     tone: 'rose',
   },
 ];
 
 export const SKILL_MATRIX: SkillItem[] = [
   {
-    name: 'Income Tax & Direct Tax Compliance',
+    name: 'Direct Tax, HNI ITRs & Tax Audits (3CA/3CB/3CD)',
     category: 'tax',
     categoryLabel: 'Tax & GST',
-    focus: 'ITR filings, capital gains, TDS/TCS checks & tax audit documentation',
-    tools: 'Income Tax Act · Portal · Schedules',
+    focus: 'End-to-end tax audits for individuals, firms & companies, surcharge ITRs, Trust registrations & notice replies',
+    tools: 'Income Tax Act · Forms 3CA/3CB/3CD · Portal',
   },
   {
-    name: 'GST Compliance & ITC Reconciliation',
+    name: 'GST Annual Returns, Revocations & Govt TDS/TCS',
     category: 'tax',
     categoryLabel: 'Tax & GST',
-    focus: 'GSTR-1, GSTR-3B, GSTR-2B matching & annual return working',
-    tools: 'GST Portal · Reconciliation Templates',
+    focus: 'Builder & corporate GSTR-9, ITC matching, Tax-vs-GST reconciliation, State textile refunds & TDS/TCS audits',
+    tools: 'GST Portal · GSTR-2B/9 · TallyPrime · Schedules',
   },
   {
-    name: 'Statutory & Tax Auditing',
+    name: 'IPO Consolidation & Ind AS 110 / 116',
     category: 'audit',
     categoryLabel: 'Audit & Accounts',
-    focus: 'Ledger scrutiny, vouching, internal control checks & working papers',
-    tools: 'Standards on Auditing · Checklists',
+    focus: 'Restated consolidated financials with merchant bankers & inter-company ROU asset/lease liability eliminations',
+    tools: 'Ind AS 110 & 116 · Group Consolidation · Schedule III',
   },
   {
-    name: 'Financial Reporting & Bookkeeping',
+    name: 'Listed Statutory Audit, Internal Audit & Peer Review',
     category: 'audit',
     categoryLabel: 'Audit & Accounts',
-    focus: 'Double-entry architecture, Ind AS / AS basics & balance sheet finalization',
-    tools: 'TallyPrime · Schedule III',
+    focus: 'Listed company vouching & interim reports, statutory/internal audits & ICAI Peer Review quality control',
+    tools: 'Standards on Auditing · Peer Review QC Checklists',
   },
   {
-    name: 'Excel & Financial Structuring',
+    name: 'Stock Trading, Technical Analysis & Risk',
     category: 'finance',
     categoryLabel: 'Finance & Tools',
-    focus: 'Clean reconciliation sheets, pivot summaries, cash-flow tracking & SIP planning',
-    tools: 'Microsoft Excel · Google Sheets',
+    focus: 'Active market learner combining technical analysis, SEBI fundamentals, and investment risk discipline',
+    tools: 'Technical Charts · Annual Reports · Risk Models',
   },
   {
-    name: 'Equity & Mutual Fund Basics',
+    name: 'Process Speed, Excel & Analytical Thinking',
     category: 'finance',
     categoryLabel: 'Finance & Tools',
-    focus: 'Reading annual reports, ROCE/ROE checks & disciplined personal budgeting',
-    tools: 'Annual Reports · Fundamental Ratios',
+    focus: 'Process-oriented reconciliations, structured data filtering, junior mentoring & 65–70 WPM execution speed',
+    tools: 'Microsoft Excel · TallyPrime · Documentation QC',
   },
   {
-    name: 'Frontend Web & UI Engineering',
+    name: 'Arch Linux, Custom Shells & Web Engineering',
     category: 'code',
     categoryLabel: 'Coding & Apps',
-    focus: 'Building fast, clean web tools that feel smooth on desktop and mobile',
-    tools: 'TypeScript · React · Tailwind · Framer Motion',
+    focus: 'Daily Arch Linux (custom WM & shell, zero Windows) + shipping offline-first React & TypeScript tools',
+    tools: 'Arch Linux · TypeScript · React · Tailwind · SQLite',
   },
   {
-    name: 'Local-First Storage & Privacy',
+    name: 'AI Workflow Engineering & Context Design',
     category: 'code',
     categoryLabel: 'Coding & Apps',
-    focus: 'Offline data persistence, browser encryption APIs & portable JSON backups',
-    tools: 'SQLite · IndexedDB · Web Crypto API',
+    focus: 'Context-rich prompting, token-efficient iteration, choosing right stacks/languages & frictionless automation',
+    tools: 'LLM Workflows · Stack Evaluation · Local-First Apps',
   },
 ];
 
 export const APPS_DATA: AppProject[] = [
+  {
+    id: 'paperdesk',
+    name: 'PaperDesk',
+    tagline: 'Private browser office studio & 214 zero-upload tools',
+    problemSolved:
+      'Built this because uploading sensitive client PDFs or spreadsheets to random online converters felt completely wrong.',
+    description:
+      'A private in-browser Office Studio (Alpha) with Dual-Engine PDF ↔ Excel + OCR and 214 client-side document, spreadsheet, image, media, and developer utilities — zero uploads.',
+    category: 'office',
+    liveUrl: 'https://krrish1411.github.io/PaperDesk/',
+    previewUrl: 'https://krrish1411.github.io/PaperDesk/',
+    repoUrl: 'https://github.com/krrish1411',
+    themeColor: '#d97706',
+    stickyTone: 'rose',
+    categoryLabel: 'Office & PDF Studio',
+    iconUrl: './assets/paperdesk-icon.svg',
+    highlights: [
+      '214 zero-upload tools running 100% locally inside your browser',
+      'Dual-Engine PDF ↔ Excel conversion + OCR built for real finance/doc work',
+      'Covers PDFs, spreadsheets, documents, images, media & developer utilities',
+      'Private by design — your files never touch an external server',
+    ],
+    techStack: ['214 Client Tools', 'PDF ↔ Excel + OCR', 'Zero-Upload', 'PWA'],
+  },
   {
     id: 'lifelog',
     name: 'LifeLog',
@@ -340,91 +500,203 @@ export const APPS_DATA: AppProject[] = [
 
 export const NGO_DATA = {
   name: 'SK (Sanskriti) NGO',
-  stage: 'Day One · Building the Core Team',
-  headline: 'No big speeches yet — just gathering good people who actually show up.',
+  stage: 'Day One · Gathering Our Seva Team',
+  headline: 'No rigid box or fake numbers — just one fixed core: Seva.',
   intro:
-    "I'd rather be completely honest than put fake impact counters on a website. Right now, SK (Sanskriti) NGO is at its starting line. I'm building a small, reliable core team of friends, students, and everyday helpers who want to support people locally in practical ways.",
+    "I'd rather be 100% honest than put made-up impact counters on a website. No project has started yet — right now I'm gathering enthusiastic, kind people who genuinely want to spread good. There's no rigid limit on what we help with, because Seva is fixed: whether it's for people, animals, nature, or simply making the world a little kinder.",
   principles: [
     {
-      title: 'Small, Real Help Over Big Noise',
+      title: 'Seva Is Fixed — People, Animals & Nature',
       description:
-        'Starting with things we can genuinely pull off well — helping students with books & guidance, supporting local families with essentials, and showing up when people need a hand.',
+        'No artificial boundaries. Wherever genuine help is needed — supporting people in need, caring for animals, protecting nature, or spreading kindness — we want to show up.',
     },
     {
-      title: 'A Core Team That Sticks Around',
+      title: 'Enthusiastic Humans Over Social-Media Noise',
       description:
-        'Looking for grounded, friendly teammates who care more about consistent weekend action than taking photos for social media.',
+        'Looking for grounded, warm teammates who genuinely feel excited about helping others consistently, without ego or big speeches.',
     },
     {
-      title: 'Open Accounting From Rupee One',
+      title: 'Clean, Open Accounting From Rupee One',
       description:
-        'Using my CA background to keep every rupee tracked cleanly and shared openly with everyone involved from the very first drive.',
+        'Using my CA training to ensure whenever our first drive begins, every single rupee is tracked cleanly and shared transparently with everyone involved.',
     },
   ],
   roles: [
     {
-      title: 'Ground & Community Friends',
-      focus: 'Spot genuine local needs and help coordinate small, doable weekend drives.',
+      title: 'People & Community Seva',
+      focus: 'Spot genuine local needs and help plan simple, real weekend actions for families and people who need a steady hand.',
       commitment: 'Flexible · Weekends',
       tone: 'rose',
     },
     {
-      title: 'Student Mentors & Study Buddies',
-      focus: 'Help younger students with exam prep, basic career guidance, or study notes.',
-      commitment: '2–3 hrs / week',
+      title: 'Animals & Nature Care',
+      focus: 'Show up for stray animals, green drives, and everyday acts of kindness toward nature and the world around us.',
+      commitment: 'On-Ground · Local',
       tone: 'yellow',
     },
     {
-      title: 'Organizers & Builders',
-      focus: 'Help keep volunteers connected, track simple records, or spread the word.',
-      commitment: 'Remote or Local',
+      title: 'Core Team & Organizers',
+      focus: 'Help shape SK from day one — coordinating volunteers, keeping clean records, and building steady Seva momentum together.',
+      commitment: 'Remote or Ahmedabad',
       tone: 'mint',
     },
   ] as NgoRole[],
 };
 
+export const MARATHON_TARGET = {
+  targetWindowLabel: 'Sometime in 2027',
+  targetLabel: 'Half Marathon Goal (21.1 km in 2027)',
+  currentStatus: 'Just unlocked my first PURE non-stop 5K (45 min, zero walking!). Recovering right now — climbing 7K → 10K → 15K → 21.1K anytime in 2027.',
+};
+
+export const RUNNING_MILESTONES: RunningMilestone[] = [
+  {
+    id: 'start',
+    distance: 'Start',
+    label: 'First Good Run',
+    status: 'done',
+    note: 'Got out the door and logged my first real run with walking breaks.',
+  },
+  {
+    id: '4k',
+    distance: '4 km',
+    label: 'Navy Day 4K',
+    status: 'done',
+    note: 'Celebrated Navy Day on 4th Dec with 4 km — trimmed breaks down to just 2–4 mins.',
+  },
+  {
+    id: '5k',
+    distance: '5 km',
+    label: 'Pure Non-Stop 5K',
+    status: 'done',
+    note: '45 minutes of pure non-stop running — zero walking, zero breaks. Pure grit!',
+  },
+  {
+    id: '7k',
+    distance: '7 km',
+    label: 'Next Target',
+    status: 'next',
+    note: 'Recovering right now from the non-stop 5K — building steady legs for 7 km next.',
+  },
+  {
+    id: '10k',
+    distance: '10 km',
+    label: 'Double Digits',
+    status: 'upcoming',
+    note: 'Crossing the 10 km milestone with controlled pacing and aerobic endurance.',
+  },
+  {
+    id: '15k',
+    distance: '15 km',
+    label: 'Endurance Bridge',
+    status: 'upcoming',
+    note: 'Long weekend runs building mental toughness and fueling discipline.',
+  },
+  {
+    id: '21k',
+    distance: '21.1 km',
+    label: 'Half Marathon 2027',
+    status: 'upcoming',
+    note: 'Completing a full 21.1 km Half Marathon sometime inside 2027 — proving consistency beats shortcuts.',
+  },
+];
+
+export const STRAVA_RUNS: StravaRunItem[] = [
+  {
+    id: 'run-5-pure-5k',
+    embedId: '21292713544',
+    token: 'Mzs72rrD4MMynGCzfmhNUNM1R1kgfHaM6jAS04uB0yg',
+    shortLabel: 'Pure 5K (Non-Stop)',
+    distanceLabel: '5.0 km · 45 min',
+    dateLabel: 'Latest Milestone',
+    highlightTag: 'Zero Walking · Zero Breaks',
+    note: 'Actual 5K pure running — zero walking, zero breaks, 45 minutes of pure hell and pure pride. Currently recovering from this one before going after 7K!',
+  },
+  {
+    id: 'run-4-first-5k',
+    embedId: '21267992583',
+    token: '5X1hg7BoMNqHN0XrHXqZ9QylZzjBtVJEgDM_gf30Beg',
+    shortLabel: 'First 5K',
+    distanceLabel: '5.0 km',
+    dateLabel: 'Run #4',
+    highlightTag: 'Distance Unlocked',
+    note: 'My very first 5K distance — had slight walking breaks, proving to my head that 5 kilometers was totally doable.',
+  },
+  {
+    id: 'run-3-better',
+    embedId: '21244767824',
+    token: 'LbB7V5gT2YsqF49cdYF5CfNTsGbKjPAg1qCGR7BN0-Y',
+    shortLabel: 'Better Every Day',
+    distanceLabel: 'Consistency Run',
+    dateLabel: 'Run #3',
+    highlightTag: 'Showing Up',
+    note: 'Not chasing perfection — just showing up and trying to be a little better every single day.',
+  },
+  {
+    id: 'run-2-navy-4k',
+    embedId: '21227827703',
+    token: 'iwRpry6-oNMqGYdtUQtx7xxpEVOBdhsA80bzl6WeeVQ',
+    shortLabel: 'Navy Day 4K',
+    distanceLabel: '4.0 km',
+    dateLabel: '4th December',
+    highlightTag: '2–4 Min Breaks Only',
+    note: 'Celebrated Navy Day on 4th Dec with a 4 km run — still took breaks, but cut them down to just 2–4 minutes. Real visible progress!',
+  },
+  {
+    id: 'run-1-first',
+    embedId: '21209443383',
+    token: 'Q75QcjgYnFcm5AuHTyErj58DrY1xVdC9a2W9QTwvlXQ',
+    shortLabel: 'First Good Run',
+    distanceLabel: 'Day One Base',
+    dateLabel: 'Run #1',
+    highlightTag: 'Where It Started',
+    note: 'First ever good run after deciding to start running — took plenty of breaks, just building the habit of lacing up.',
+  },
+];
+
 export const BEYOND_RESUME = {
   hobbies: [
     {
-      title: 'Half Marathon 2027 Prep',
-      note: 'Early morning runs, slowly stacking weekly mileage toward 21.1 km — my favorite way to build grit outside textbooks.',
-      tone: 'sky',
-      tilt: '-rotate-[0.7deg]',
-    },
-    {
-      title: 'Midnight Micro-Tools',
-      note: 'Getting randomly inspired at 11 PM to code a tiny tool that saves 10 minutes every morning.',
-      tone: 'yellow',
-      tilt: 'rotate-[0.7deg]',
-    },
-    {
-      title: 'Decoding Ordinary Businesses',
-      note: 'Flipping through annual reports to see how steady, unglamorous companies quietly compound for decades.',
+      title: 'Video Games & Arch Linux',
+      note: 'Lifelong home "computer guy" who grew up playing tons of games (and still loves them!). Running pure Arch Linux (custom WM & shell, zero Windows) keeps my tech curiosity alive.',
       tone: 'mint',
-      tilt: 'rotate-[0.5deg]',
+      tilt: '-rotate-[0.6deg]',
     },
     {
-      title: 'Real Talks Over Chai',
-      note: 'Always down for honest conversations about life, running, finance, or tech ideas with grounded people.',
+      title: 'Physical Notebooks & Control',
+      note: 'I prefer taking life in my own hands instead of letting days control me. Writing to-do lists on paper and physically checking them off hits different.',
+      tone: 'yellow',
+      tilt: 'rotate-[0.6deg]',
+    },
+    {
+      title: 'Exploring AI & Better Workflows',
+      note: 'Obsessed with learning what each stack and language does best, writing detailed context-full prompts, managing tokens smartly, and cutting friction out of work.',
+      tone: 'sky',
+      tilt: 'rotate-[0.4deg]',
+    },
+    {
+      title: 'Stock Charts & Real Company',
+      note: 'Active learner in stock trading & technical analysis — and always happiest around grounded people who push each other to study, grow, and stay humble.',
       tone: 'rose',
       tilt: '-rotate-[0.5deg]',
     },
   ] as HobbyItem[],
   books: [
     {
+      title: 'The Power of Your Subconscious Mind',
+      author: 'Joseph Murphy',
+      status: 'Currently Reading',
+      takeaway: 'Exploring how mindset, self-belief, and deliberate daily habits shape the outcomes we manifest.',
+    },
+    {
       title: 'The Psychology of Money',
       author: 'Morgan Housel',
-      takeaway: 'Taught me that staying calm and patient beats trying to be the smartest person in the room.',
+      takeaway: 'Taught me that staying calm, process-oriented, and patient beats trying to look like the smartest person in the room.',
     },
     {
       title: 'Deep Work',
       author: 'Cal Newport',
-      takeaway: 'Changed how I protect my CA study hours — and basically nudged me into building LifeLog.',
-    },
-    {
-      title: 'The Almanack of Naval Ravikant',
-      author: 'Eric Jorgenson',
-      takeaway: 'Simple mental models on compounding skills, staying authentic, and building quiet leverage.',
+      takeaway: 'Shaped how I protect focused 10-hour study blocks — and directly nudged me into coding LifeLog.',
     },
   ] as BookPick[],
 };

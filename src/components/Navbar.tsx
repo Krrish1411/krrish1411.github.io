@@ -39,6 +39,16 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="no-print fixed top-0 inset-x-0 z-50 theme-header">
+      {/* Top 3px Warm Journal Reading Progress Ribbon (Story mode only) */}
+      {viewMode === 'story' && (
+        <div className="absolute top-0 inset-x-0 h-[3px] bg-line/40 pointer-events-none" aria-hidden="true">
+          <motion.div
+            style={{ scaleX, transformOrigin: '0% 50%' }}
+            className="h-full w-full bg-gradient-to-r from-[#185c42] via-[#2c7a5b] to-[#b45309]"
+          />
+        </div>
+      )}
+
       {/* Strict 3-Zone Top Bar Contract */}
       <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single text element wordmark */}
@@ -106,14 +116,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
         </div>
       </div>
-
-      {/* Subtle Scroll-Progress Hairline (Story mode only) */}
-      {viewMode === 'story' && (
-        <motion.div
-          style={{ scaleX, transformOrigin: '0% 50%' }}
-          className="h-[2px] bg-accent w-full"
-        />
-      )}
 
       {/* Clean Mobile Drawer */}
       {mobileOpen && (

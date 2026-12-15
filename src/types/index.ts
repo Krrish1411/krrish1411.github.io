@@ -9,7 +9,7 @@ export interface AppProject {
   tagline: string;
   problemSolved: string;
   description: string;
-  category: 'productivity' | 'finance' | 'security';
+  category: 'office' | 'productivity' | 'finance' | 'security';
   liveUrl: string;
   previewUrl: string;
   repoUrl: string;
@@ -32,11 +32,30 @@ export interface CaMilestone {
   details: string[];
 }
 
+export interface ArticleshipFirm {
+  id: string;
+  firm: string;
+  alias?: string;
+  role: string;
+  period: string;
+  duration: string;
+  location: string;
+  summary: string;
+  bullets: string[];
+  tools: string;
+}
+
 export interface ArticleshipHighlight {
   area: string;
+  firmTag: string;
   summary: string;
   tools: string;
   tone: StickyTone;
+}
+
+export interface CertificationItem {
+  name: string;
+  category: string;
 }
 
 export interface SkillItem {
@@ -55,6 +74,37 @@ export interface QuickQuestion {
   tone: StickyTone;
 }
 
+export interface PersonalSnapshotItem {
+  label: string;
+  title: string;
+  detail: string;
+  tone: StickyTone;
+}
+
+export interface DeskKitGroup {
+  category: string;
+  items: { name: string; role: string }[];
+}
+
+export interface StravaRunItem {
+  id: string;
+  embedId: string;
+  token: string;
+  shortLabel: string;
+  distanceLabel: string;
+  dateLabel: string;
+  note: string;
+  highlightTag: string;
+}
+
+export interface RunningMilestone {
+  id: string;
+  distance: string;
+  label: string;
+  status: 'done' | 'next' | 'upcoming';
+  note: string;
+}
+
 export interface NgoRole {
   title: string;
   focus: string;
@@ -65,6 +115,7 @@ export interface NgoRole {
 export interface BookPick {
   title: string;
   author: string;
+  status?: string;
   takeaway: string;
 }
 

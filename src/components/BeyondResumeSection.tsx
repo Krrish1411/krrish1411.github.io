@@ -1,15 +1,16 @@
 import React from 'react';
 import {
-  Coffee,
-  Footprints,
+  Gamepad2,
+  NotebookPen,
+  Cpu,
   LineChart,
-  Wrench,
   BookMarked,
   Sparkles,
 } from 'lucide-react';
 import { BEYOND_RESUME } from '../data/portfolioData';
 import { MotionReveal } from './MotionReveal';
 import { TiltCard } from './TiltCard';
+import { StravaTrackerCard } from './StravaTrackerCard';
 
 const STICKY_CLASS_MAP = {
   yellow: 'sticky-yellow',
@@ -22,13 +23,13 @@ export const BeyondResumeSection: React.FC = () => {
   const getHobbyIcon = (idx: number) => {
     switch (idx) {
       case 0:
-        return <Footprints className="w-4 h-4 shrink-0" />;
+        return <Gamepad2 className="w-4 h-4 shrink-0" />;
       case 1:
-        return <Wrench className="w-4 h-4 shrink-0" />;
+        return <NotebookPen className="w-4 h-4 shrink-0" />;
       case 2:
-        return <LineChart className="w-4 h-4 shrink-0" />;
+        return <Cpu className="w-4 h-4 shrink-0" />;
       default:
-        return <Coffee className="w-4 h-4 shrink-0" />;
+        return <LineChart className="w-4 h-4 shrink-0" />;
     }
   };
 
@@ -39,18 +40,23 @@ export const BeyondResumeSection: React.FC = () => {
           <div className="max-w-2xl mb-12">
             <div className="flex items-center gap-2 text-sm font-semibold text-ink-muted mb-3">
               <Sparkles className="w-4 h-4 text-accent" />
-              <span>05. Off the Clock · Notes From My Desk</span>
+              <span>05. Off the Clock · Runs, Notebooks &amp; Shelf</span>
             </div>
             <h2 className="font-display balance-text text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-3">
               Things That{' '}
               <span className="highlight-amber italic font-serif">Keep Me Grounded</span>
             </h2>
             <p className="text-base sm:text-[17px] text-ink-muted leading-relaxed">
-              From training toward a{' '}
-              <span className="highlight-sky">2027 Half Marathon</span> to late-night coding
-              experiments and books I keep returning to.
+              From real Strava runs toward a{' '}
+              <span className="highlight-sky">2027 Half Marathon</span> to pure Arch Linux setups,
+              physical to-do notebooks, and books I&apos;m actually reading.
             </p>
           </div>
+        </MotionReveal>
+
+        {/* Live 2027 Half Marathon & 5 Real Strava Runs Module */}
+        <MotionReveal delay={0.04}>
+          <StravaTrackerCard />
         </MotionReveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -81,7 +87,7 @@ export const BeyondResumeSection: React.FC = () => {
                 <div>
                   <div className="text-[13px] font-semibold text-accent mb-1">Bookshelf</div>
                   <h3 className="font-display text-xl font-bold text-ink">
-                    Reads That Actually Stuck
+                    Currently Reading &amp; Favorites
                   </h3>
                 </div>
                 <BookMarked className="w-5 h-5 text-accent shrink-0" />
@@ -90,11 +96,18 @@ export const BeyondResumeSection: React.FC = () => {
               <div className="divide-y divide-line">
                 {BEYOND_RESUME.books.map((book) => (
                   <div key={book.title} className="py-4 first:pt-0 last:pb-0">
-                    <div className="font-display text-base sm:text-lg font-bold text-ink">
-                      {book.title}{' '}
-                      <span className="font-sans font-normal text-sm text-ink-subtle">
-                        · {book.author}
-                      </span>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div className="font-display text-base sm:text-lg font-bold text-ink">
+                        {book.title}{' '}
+                        <span className="font-sans font-normal text-sm text-ink-subtle">
+                          · {book.author}
+                        </span>
+                      </div>
+                      {book.status && (
+                        <span className="text-[12px] font-mono font-semibold text-accent">
+                          {book.status}
+                        </span>
+                      )}
                     </div>
                     <p className="text-[15px] text-ink-muted leading-relaxed mt-1">
                       {book.takeaway}

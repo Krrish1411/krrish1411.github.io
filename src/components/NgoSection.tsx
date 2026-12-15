@@ -4,7 +4,7 @@ import {
   ArrowRight,
   HeartHandshake,
   Users,
-  BookOpen,
+  PawPrint,
   ShieldCheck,
   Sprout,
   MessageSquarePlus,
@@ -33,7 +33,7 @@ export const NgoSection: React.FC<NgoSectionProps> = ({ onJoinTeamClick }) => {
 
   const getRoleIcon = (idx: number) => {
     if (idx === 0) return <HeartHandshake className="w-4 h-4 shrink-0" />;
-    if (idx === 1) return <BookOpen className="w-4 h-4 shrink-0" />;
+    if (idx === 1) return <PawPrint className="w-4 h-4 shrink-0" />;
     return <Users className="w-4 h-4 shrink-0" />;
   };
 
@@ -51,16 +51,17 @@ export const NgoSection: React.FC<NgoSectionProps> = ({ onJoinTeamClick }) => {
           {/* Left: Honest Early-Stage Story */}
           <MotionReveal delay={0.05} className="lg:col-span-7 space-y-6">
             <h2 className="font-display balance-text text-3xl sm:text-4xl font-bold tracking-tight text-ink leading-[1.15]">
-              <span className="ink-rose">{NGO_DATA.name}</span> — No big speeches yet, just
-              gathering good people who{' '}
-              <span className="highlight-rose italic font-serif">actually show up</span>.
+              <span className="ink-rose">{NGO_DATA.name}</span> — No fixed box or fake numbers,
+              just one fixed core:{' '}
+              <span className="highlight-rose italic font-serif">Seva</span>.
             </h2>
 
             <p className="text-base sm:text-[17px] text-ink-muted leading-relaxed">
-              I'd rather be <strong className="text-ink font-semibold">100% honest</strong> than put
-              fake impact counters on a website. Right now, SK (Sanskriti) NGO is at its starting
-              line — building a small, reliable core team of friends, students, and everyday helpers
-              who want to support people locally in practical ways.
+              I&apos;d rather be <strong className="text-ink font-semibold">100% honest</strong>{' '}
+              than put made-up impact counters on a website. No project has started yet — right now
+              I&apos;m gathering enthusiastic, kind people who genuinely want to spread good.
+              Whether it&apos;s helping people, caring for animals, protecting nature, or making our
+              corner of the world a little kinder — Seva is the only rule.
             </p>
 
             <div className="pt-4 border-t border-line divide-y divide-line">

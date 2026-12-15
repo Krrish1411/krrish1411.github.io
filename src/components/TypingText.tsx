@@ -109,3 +109,106 @@ export const SingleReplyTyper: React.FC<SingleReplyTyperProps> = ({ text, speed 
     </span>
   );
 };
+
+export interface DynamicHighlightPhrase {
+  prefix: string;
+  highlight: string;
+  suffix?: string;
+  highlightClass: string;
+}
+
+interface DynamicHighlightTyperProps {
+  phrases: DynamicHighlightPhrase[];
+  typingSpeed?: number;
+  deletingSpeed?: number;
+  pauseMs?: number;
+}
+
+export const DynamicHighlightTyper: React.FC<DynamicHighlightTyperProps> = ({
+  phrases,
+  typingSpeed = 52,
+  deletingSpeed = 28,
+  pauseMs = 2100,
+}) => {
+  const shouldReduceMotion = useReducedMotion();
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [charCount, setCharCount] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const current = phrases[phraseIndex % phrases.length];
+  const fullLength =
+    (current?.prefix.length ?? 0) +
+    (current?.highlight.length ?? 0) +
+    (current?.suffix?.length ?? 0);
+
+  useEffect(() => {
+    if (shouldReduceMotion || !current) return;
+
+    if (!isDeleting && charCount >= fullLength) {
+      const pauseTimer = window.setTimeout(() => setIsDeleting(true), pauseMs);
+      return () => window.clearTimeout(pauseTimer);
+    }
+
+    if (isDeleting && charCount <= 0) {
+      const nextTimer = window.setTimeout(() => {
+        setIsDeleting(false);
+        setPhraseIndex((prev) => (prev + 1) % phrases.length);
+      }, 220);
+      return () => window.clearTimeout(nextTimer);
+    }
+
+    const timer = window.setTimeout(
+      () => {
+        setCharCount((prev) => (isDeleting ? Math.max(0, prev - 1) : Math.min(fullLength, prev + 1)));
+      },
+      isDeleting ? deletingSpeed : typingSpeed
+    );
+
+    return () => window.clearTimeout(timer);
+  }, [
+    charCount,
+    isDeleting,
+    phraseIndex,
+    phrases.length,
+    fullLength,
+    typingSpeed,
+    deletingSpeed,
+    pauseMs,
+    shouldReduceMotion,
+    current,
+  ]);
+
+  if (!current) return null;
+
+  const activeCount = shouldReduceMotion ? fullLength : charCount;
+  const prefixLen = current.prefix.length;
+  const highlightLen = current.highlight.length;
+
+  const typedPrefix = current.prefix.slice(0, Math.min(activeCount, prefixLen));
+  const typedHighlight =
+    activeCount > prefixLen
+      ? current.highlight.slice(0, Math.min(activeCount - prefixLen, highlightLen))
+      : '';
+  const typedSuffix =
+    current.suffix && activeCount > prefixLen + highlightLen
+      ? current.suffix.slice(0, activeCount - prefixLen - highlightLen)
+      : '';
+
+  return (
+    <span className="inline">
+      <span>{typedPrefix}</span>
+      {typedHighlight.length > 0 && (
+        <span className={`${current.highlightClass} italic font-serif font-bold`}>
+          {typedHighlight}
+        </span>
+      )}
+      {typedSuffix.length > 0 && <span>{typedSuffix}</span>}
+      {!shouldReduceMotion && (
+        <span
+          aria-hidden="true"
+          className="inline-block w-[3px] h-[0.92em] bg-accent align-middle ml-1 rounded-full animate-cursor-blink"
+        />
+      )}
+    </span>
+  );
+};

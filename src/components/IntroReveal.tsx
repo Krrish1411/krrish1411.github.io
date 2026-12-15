@@ -10,7 +10,7 @@ interface IntroRevealProps {
 const BUILD_STEPS = [
   { cmd: 'init krish-patel.site', detail: 'loading warm journal canvas...' },
   { cmd: 'mount ca-journey & 2027-half-marathon', detail: 'manifesting CA result day...' },
-  { cmd: 'attach lifelog · khataghar · aegisvault', detail: 'offline tools ready' },
+  { cmd: 'attach paperdesk · lifelog · khataghar · aegisvault', detail: '4 offline tools ready' },
   { cmd: 'open sk-ngo & conversation-mode', detail: 'all set — welcome in!' },
 ];
 
@@ -95,7 +95,7 @@ export const IntroReveal: React.FC<IntroRevealProps> = ({ show, onComplete }) =>
             </div>
 
             {/* Live build lines */}
-            <div className="space-y-2.5 font-mono text-xs sm:text-[13px] min-h-[124px]">
+            <div className="space-y-3 font-mono text-xs sm:text-[13px] min-h-[152px] sm:min-h-[124px]">
               {BUILD_STEPS.map((step, idx) => {
                 const isDone = stepIndex > idx;
                 const isCurrent = stepIndex === idx;
@@ -107,18 +107,18 @@ export const IntroReveal: React.FC<IntroRevealProps> = ({ show, onComplete }) =>
                     initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="flex items-start justify-between gap-3"
+                    className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-3"
                   >
-                    <div className="flex items-center gap-2 text-ink min-w-0">
+                    <div className="flex items-start gap-2 text-ink min-w-0">
                       {isDone ? (
-                        <Check className="w-3.5 h-3.5 text-accent shrink-0" />
+                        <Check className="w-3.5 h-3.5 text-accent shrink-0 mt-0.5" />
                       ) : (
-                        <span className="w-3.5 text-accent shrink-0">&rsaquo;</span>
+                        <span className="w-3.5 text-accent shrink-0 leading-snug">&rsaquo;</span>
                       )}
-                      <span className="truncate font-medium">{step.cmd}</span>
+                      <span className="break-words leading-snug font-medium">{step.cmd}</span>
                     </div>
                     <span
-                      className={`text-[11px] shrink-0 hidden sm:inline ${
+                      className={`text-[11px] pl-5 sm:pl-0 sm:shrink-0 leading-snug ${
                         isCurrent ? 'text-accent' : 'text-ink-subtle'
                       }`}
                     >
